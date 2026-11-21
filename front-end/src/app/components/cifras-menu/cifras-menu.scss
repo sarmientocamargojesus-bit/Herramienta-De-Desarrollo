@@ -1,0 +1,74 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+$texto-sobre-rojo: #ffe1d9;
+
+:host {
+  display: block;
+}
+
+// Franja roja con las cifras del menú.
+.cifras-banda {
+  background: v.$rojo;
+  color: v.$blanco;
+  padding: 60px 28px;
+}
+.cifras-inner {
+  @include m.contenedor;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 36px;
+  align-items: center;
+
+  h2 {
+    margin: 0;
+    font-size: clamp(2.6rem, 5vw, 4.4rem);
+    line-height: 0.9;
+    letter-spacing: -0.07em;
+    font-weight: 1000;
+  }
+  p {
+    margin: 16px 0 0;
+    color: $texto-sobre-rojo;
+  }
+}
+.cifras {
+  @include m.lista-limpia;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+
+  li {
+    display: grid;
+    gap: 6px;
+    padding: 18px 16px;
+    border: 1px solid rgb(255 255 255 / 35%);
+    border-radius: 18px;
+  }
+  strong {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 1000;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums;
+  }
+  span {
+    font-size: 13px;
+    color: $texto-sobre-rojo;
+  }
+}
+
+@include m.hasta(portada) {
+  .cifras-banda {
+    padding: 48px 20px;
+  }
+  .cifras-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+@include m.hasta(chico) {
+  .cifras {
+    grid-template-columns: 1fr;
+  }
+}

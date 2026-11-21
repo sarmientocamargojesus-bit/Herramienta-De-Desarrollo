@@ -1,0 +1,16 @@
+<section class="cifras-banda" aria-labelledby="cifras-titulo">
+  <div class="cifras-inner">
+    <div>
+      <h2 id="cifras-titulo">PIDE.<br />DISFRUTA.<br />REPITE.</h2>
+      <p>Así está el menú en este momento.</p>
+    </div>
+    <ul class="cifras">
+      @for (c of cifras(); track c.texto) {
+        <li>
+          <strong>{{ c.valor }}</strong>
+          <span>{{ c.texto }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

@@ -17,6 +17,7 @@ export class SelectorCantidad {
 
   cambiar(diferencia: number): void {
     const nuevo = this.valor() + diferencia;
-    if (nuevo >= this.minimo() && nuevo <= this.maximo()) this.valorCambio.emit(nuevo);
+    // Bajar siempre se permite, aunque la cantidad actual ya supere el máximo (el stock bajó mientras tanto).
+    if (nuevo >= this.minimo() && (nuevo <= this.maximo() || diferencia < 0)) this.valorCambio.emit(nuevo);
   }
 }

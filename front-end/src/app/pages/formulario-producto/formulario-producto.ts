@@ -31,12 +31,12 @@ export class FormularioProducto implements OnInit {
   ngOnInit(): void {
     const id = this.id();
     if (id) {
-      forkJoin({ producto: this.servicio.producto(id), categorias: this.servicio.categorias() }).subscribe({
+      forkJoin({ producto: this.servicio.producto(id), categorias: this.servicio.todasCategorias() }).subscribe({
         next: ({ producto, categorias }) => { this.producto.set(producto); this.categorias.set(categorias); this.form.patchValue(producto); },
         error: error => this.error.set(mensajeError(error))
       });
     } else {
-      this.servicio.categorias().subscribe({ next: categorias => this.categorias.set(categorias), error: error => this.error.set(mensajeError(error)) });
+      this.servicio.todasCategorias().subscribe({ next: categorias => this.categorias.set(categorias), error: error => this.error.set(mensajeError(error)) });
     }
   }
 
@@ -53,8 +53,16 @@ export class FormularioProducto implements OnInit {
     this.archivo.set(archivo);
   }
 
+  // Se listan todas las categorías para que la de un producto ya registrado aparezca aunque esté inactiva;
+  // una inactiva no se puede elegir porque el backend no acepta guardar productos en ella.
+  categoriaInactiva(): boolean {
+    const elegida = this.form.controls.categoria.value;
+    return this.categorias().some(c => c.nombre === elegida && !c.activo);
+  }
+
   guardar(): void {
     if (this.form.invalid) { this.form.markAllAsTouched(); return; }
+    if (this.categoriaInactiva()) { this.error.set('La categoría de este producto está inactiva: elige una activa para guardar.'); return; }
     this.enviando.set(true);
     this.error.set('');
     const datos = this.form.getRawValue();

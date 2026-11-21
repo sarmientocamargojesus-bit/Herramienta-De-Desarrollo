@@ -1,7 +1,8 @@
-import { Component, input, output } from '@angular/core';
+import { Component, inject, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Producto } from '../../models/product';
 import { ImagenProducto } from '../../shared/imagen-producto/imagen-producto';
+import { SesionService } from '../../services/sesion.service';
 
 @Component({
   selector: 'app-tarjeta-producto',
@@ -12,4 +13,5 @@ import { ImagenProducto } from '../../shared/imagen-producto/imagen-producto';
 export class TarjetaProducto {
   product = input.required<Producto>();
   agregar = output<Producto>();
+  readonly sesion = inject(SesionService);
 }

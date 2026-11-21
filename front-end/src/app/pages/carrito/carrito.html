@@ -30,6 +30,13 @@
                     item.nombre
                   }}</a>
                   <small>Agregado: {{ item.fechaAgregado | date: 'dd/MM/yyyy HH:mm' }}</small>
+                  @if (item.cantidad > item.stock) {
+                    <small class="falta" role="status">{{
+                      item.stock > 0
+                        ? 'Solo quedan ' + item.stock + '. Baja la cantidad para continuar.'
+                        : 'Se agotó. Quítalo para continuar.'
+                    }}</small>
+                  }
                 </span>
               </td>
               <td data-label="Precio">S/ {{ item.precio | number: '1.2-2' }}</td>
@@ -56,7 +63,9 @@
       <p class="unidades">{{ unidades() }} {{ unidades() === 1 ? 'producto' : 'productos' }}</p>
       <strong>Subtotal: S/ {{ total() | number: '1.2-2' }}</strong>
       <p>El total final se confirma al finalizar tu pedido.</p>
-      @if (sesion.rol() === 'CLIENTE') {
+      @if (sinStock().length) {
+        <p class="falta">Ajusta los productos marcados: hoy no hay stock para esa cantidad.</p>
+      } @else if (sesion.rol() === 'CLIENTE') {
         <a class="boton primario" routerLink="/checkout">Continuar al pago</a>
       } @else {
         <p>

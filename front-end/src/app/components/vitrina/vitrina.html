@@ -46,9 +46,11 @@
             </h3>
             <div class="producto-fila">
               <strong>S/ {{ p.precio | number: '1.2-2' }}</strong>
-              <button type="button" class="mas" [attr.aria-label]="'Agregar ' + p.nombre" (click)="agregar.emit(p)">
-                +
-              </button>
+              @if (sesion.puedeComprar()) {
+                <button type="button" class="mas" [attr.aria-label]="'Agregar ' + p.nombre" (click)="agregar.emit(p)">
+                  +
+                </button>
+              }
             </div>
           </article>
         }
@@ -58,22 +60,7 @@
 }
 
 @if (productos().length) {
-  <section class="cifras-banda" aria-labelledby="cifras-titulo">
-    <div class="inner cifras-inner">
-      <div>
-        <h2 id="cifras-titulo">PIDE.<br />DISFRUTA.<br />REPITE.</h2>
-        <p>Así está el menú en este momento.</p>
-      </div>
-      <ul class="cifras">
-        @for (c of cifras(); track c.texto) {
-          <li>
-            <strong>{{ c.valor }}</strong>
-            <span>{{ c.texto }}</span>
-          </li>
-        }
-      </ul>
-    </div>
-  </section>
+  <app-cifras-menu [cifras]="cifras()" />
 }
 
 @if (combos().length) {
@@ -101,7 +88,9 @@
               }
               <div class="producto-fila">
                 <strong>S/ {{ p.precio | number: '1.2-2' }}</strong>
-                <button type="button" class="agregar" (click)="agregar.emit(p)">Agregar +</button>
+                @if (sesion.puedeComprar()) {
+                  <button type="button" class="agregar" (click)="agregar.emit(p)">Agregar +</button>
+                }
               </div>
             </div>
           </article>

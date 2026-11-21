@@ -24,7 +24,7 @@ describe("FormularioProducto", () => {
 
   it("muestra un mensaje específico en cada campo inválido", () => {
     fixture.detectChanges();
-    TestBed.inject(HttpTestingController).expectOne('/api/categorias/activas').flush([]);
+    TestBed.inject(HttpTestingController).expectOne('/api/categorias').flush([]);
     component.form.setValue({ nombre: '   ', descripcion: '', precio: 0, stock: 1.5, categoria: '' });
     component.guardar();
     fixture.detectChanges();

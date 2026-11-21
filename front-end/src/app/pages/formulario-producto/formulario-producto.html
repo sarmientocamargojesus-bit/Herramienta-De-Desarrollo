@@ -48,11 +48,15 @@
         >Categoría<select formControlName="categoria" required>
           <option value="">Selecciona</option>
           @for (c of categorias(); track c.id) {
-            <option [value]="c.nombre">{{ c.nombre }}</option>
+            <option [value]="c.nombre" [disabled]="!c.activo">
+              {{ c.nombre }}{{ c.activo ? '' : ' (inactiva)' }}
+            </option>
           }
         </select>
         @if (form.controls.categoria.touched && form.controls.categoria.invalid) {
           <span class="ayuda">Selecciona una categoría.</span>
+        } @else if (categoriaInactiva()) {
+          <span class="ayuda">Esta categoría está inactiva. Elige una activa para guardar los cambios.</span>
         }
       </label>
       <label class="campo"

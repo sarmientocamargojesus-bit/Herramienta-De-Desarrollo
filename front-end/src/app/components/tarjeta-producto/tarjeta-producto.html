@@ -14,8 +14,10 @@
     <p>{{ product().descripcion }}</p>
     <div class="availability">
       @if (product().stock > 0) {
-        <span>{{ product().stock }} disponibles</span
-        ><button type="button" (click)="agregar.emit(product())">Agregar +</button>
+        <span>{{ product().stock }} disponibles</span>
+        @if (sesion.puedeComprar()) {
+          <button type="button" (click)="agregar.emit(product())">Agregar +</button>
+        }
       } @else {
         <span>Agotado</span>
       }

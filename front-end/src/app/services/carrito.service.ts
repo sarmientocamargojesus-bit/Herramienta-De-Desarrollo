@@ -72,6 +72,7 @@ export class CarritoService {
   }
 
   agregar(producto: Producto, cantidad = 1): Observable<CarritoItem[]> {
+    if (!this.sesion.puedeComprar()) throw new Error('Las cuentas del personal no pueden hacer pedidos desde la tienda.');
     if (producto.stock < cantidad || cantidad < 1) throw new Error('El producto no tiene stock suficiente.');
     if (this.esCliente()) {
       return this.enOrden(() => this.cargar().pipe(

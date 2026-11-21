@@ -1,8 +1,10 @@
 import { DecimalPipe } from '@angular/common';
-import { Component, computed, input, output } from '@angular/core';
+import { Component, computed, inject, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Producto } from '../../models/product';
 import { ImagenProducto } from '../../shared/imagen-producto/imagen-producto';
+import { CifrasMenu } from '../cifras-menu/cifras-menu';
+import { SesionService } from '../../services/sesion.service';
 
 interface TarjetaCategoria { valor: string; nombre: string; cantidad: number; foto: Producto | null; }
 
@@ -11,7 +13,7 @@ interface TarjetaCategoria { valor: string; nombre: string; cantidad: number; fo
 // Inicio le pasa los productos de categorías activas (input) y recibe las acciones (output).
 @Component({
   selector: 'app-vitrina',
-  imports: [DecimalPipe, ImagenProducto, RouterLink],
+  imports: [CifrasMenu, DecimalPipe, ImagenProducto, RouterLink],
   templateUrl: './vitrina.html',
   styleUrl: './vitrina.scss'
 })
@@ -20,6 +22,7 @@ export class Vitrina {
   readonly categorias = input<{ label: string; value: string }[]>([]);
   readonly categoriaElegida = output<string>();
   readonly agregar = output<Producto>();
+  readonly sesion = inject(SesionService);
 
   private readonly disponibles = computed(() => this.productos().filter(p => p.stock > 0));
 

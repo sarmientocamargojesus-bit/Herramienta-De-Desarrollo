@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SesionService } from '../../services/sesion.service';
 
@@ -11,9 +11,8 @@ import { SesionService } from '../../services/sesion.service';
   styleUrl: './como-pedir.scss'
 })
 export class ComoPedir {
-  private readonly sesion = inject(SesionService);
   // El personal no compra desde la tienda, así que no se le muestra "Ver mi pedido".
-  readonly puedeComprar = computed(() => !this.sesion.autenticado() || this.sesion.rol() === 'CLIENTE');
+  readonly puedeComprar = inject(SesionService).puedeComprar;
 
   readonly pasos = [
     { titulo: 'Elige', texto: 'Agrega productos a tu pedido. Si aún no inicias sesión, se guarda en este navegador.' },

@@ -26,6 +26,8 @@ export class SesionService {
   readonly sesion = this.estado.asReadonly();
   readonly autenticado = computed(() => !!this.token());
   readonly rol = computed(() => this.token() ? this.estado()?.rol ?? null : null);
+  // Compran los visitantes y los clientes; el personal (empleado o administrador) no tiene carrito.
+  readonly puedeComprar = computed(() => this.rol() === null || this.rol() === 'CLIENTE');
   private temporizador?: ReturnType<typeof setTimeout>;
 
   constructor() { this.programarVencimiento(); }

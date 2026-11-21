@@ -1,4 +1,5 @@
 import { DecimalPipe } from '@angular/common';
+import { SesionService } from '../../services/sesion.service';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
@@ -14,6 +15,7 @@ import { SelectorCantidad } from '../../shared/selector-cantidad/selector-cantid
 @Component({ imports: [DecimalPipe, RouterLink, IndicadorCarga, MensajeError, ImagenProducto, SelectorCantidad], selector: 'app-detalle-producto', templateUrl: './detalle-producto.html', styleUrl: './detalle-producto.scss' })
 export class DetalleProducto implements OnInit {
   private readonly ruta = inject(ActivatedRoute); private readonly catalogo = inject(CatalogoService); private readonly carrito = inject(CarritoService); private readonly avisos = inject(AvisosService);
+  readonly puedeComprar = inject(SesionService).puedeComprar;
   readonly producto = signal<Producto | null>(null); readonly cargando = signal(true); readonly error = signal(''); readonly reintentable = signal(false);
   readonly cantidad = signal(1);
   // Falso si la categoría del producto está inactiva: se informa en lugar de ofrecer agregarlo al carrito.
