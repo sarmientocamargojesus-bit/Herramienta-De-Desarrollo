@@ -13,6 +13,8 @@ import com.fastfood.fast_food_backend.dto.RegistroUsuarioRequest;
 import com.fastfood.fast_food_backend.entities.Usuario;
 import com.fastfood.fast_food_backend.exceptions.RecursoNoEncontradoException;
 import com.fastfood.fast_food_backend.exceptions.ReglaNegocioException;
+import com.fastfood.fast_food_backend.repositories.CarritoItemRepository;
+import com.fastfood.fast_food_backend.repositories.PedidoRepository;
 import com.fastfood.fast_food_backend.repositories.UsuarioRepository;
 
 @Service
@@ -30,10 +32,15 @@ public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder passwordEncoder;
+    private final PedidoRepository pedidoRepository;
+    private final CarritoItemRepository carritoItemRepository;
 
-    public UsuarioService(UsuarioRepository usuarioRepository, PasswordEncoder passwordEncoder) {
+    public UsuarioService(UsuarioRepository usuarioRepository, PasswordEncoder passwordEncoder,
+            PedidoRepository pedidoRepository, CarritoItemRepository carritoItemRepository) {
         this.usuarioRepository = usuarioRepository;
         this.passwordEncoder = passwordEncoder;
+        this.pedidoRepository = pedidoRepository;
+        this.carritoItemRepository = carritoItemRepository;
     }
 
     public List<Usuario> listar() {
@@ -136,6 +143,13 @@ public class UsuarioService {
     public void eliminar(Long id, String correoActual) {
         Usuario usuario = buscarPorId(id);
         protegerAdministrador(usuario, correoActual, "eliminar");
+        // Los pedidos son historial de ventas: una cuenta con pedidos se desactiva, no se borra.
+        if (pedidoRepository.existsByUsuarioId(id)) {
+            throw new ReglaNegocioException(
+                    "No se puede eliminar un usuario que tiene pedidos; desactiva su cuenta en su lugar");
+        }
+        // Su carrito no es historial: se vacía antes de borrar la cuenta.
+        carritoItemRepository.deleteByUsuarioId(id);
         usuarioRepository.delete(usuario);
     }
 

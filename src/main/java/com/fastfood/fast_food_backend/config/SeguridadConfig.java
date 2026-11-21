@@ -54,7 +54,8 @@ public class SeguridadConfig {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.GET, "/api/productos/**", "/api/categorias/**").permitAll()
+                        // La tienda solo necesita las categorías activas; la lista completa (con las inactivas) es del panel.
+                        .requestMatchers(HttpMethod.GET, "/api/productos/**", "/api/categorias/activas").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/usuarios").permitAll()
                         .requestMatchers("/api/carrito", "/api/carrito/**", "/api/checkout")
                                 .hasRole("CLIENTE")

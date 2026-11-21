@@ -144,7 +144,16 @@ public class ManejadorGlobalExcepciones {
             IllegalArgumentException exception,
             HttpServletRequest request) {
         logger.warn("Datos inválidos: {}", exception.getMessage());
-        return construirRespuesta(HttpStatus.BAD_REQUEST, exception.getMessage(), request, Map.of());
+        // Los mensajes de las validaciones propias están pensados para el usuario y se muestran tal cual.
+        // Si la excepción viene de una librería, su texto es interno y se responde un mensaje genérico.
+        String mensaje = esValidacionPropia(exception) ? exception.getMessage() : DATOS_INVALIDOS;
+        return construirRespuesta(HttpStatus.BAD_REQUEST, mensaje, request, Map.of());
+    }
+
+    private boolean esValidacionPropia(IllegalArgumentException exception) {
+        StackTraceElement[] traza = exception.getStackTrace();
+        return exception.getMessage() != null && traza.length > 0
+                && traza[0].getClassName().startsWith("com.fastfood.");
     }
 
     @ExceptionHandler(MissingServletRequestParameterException.class)

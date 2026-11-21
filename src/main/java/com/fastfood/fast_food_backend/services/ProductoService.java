@@ -41,7 +41,7 @@ public class ProductoService {
     }
 
     public List<Producto> listar() {
-        return productoRepository.findAll();
+        return productoRepository.listarConCategoria();
     }
 
     public Producto buscarPorId(Long id) {
@@ -107,7 +107,8 @@ public class ProductoService {
         if (nombre == null || nombre.isBlank()) {
             throw new IllegalArgumentException("El nombre de búsqueda es obligatorio");
         }
-        return productoRepository.buscarPorNombre(nombre);
+        String texto = nombre.trim().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
+        return productoRepository.buscarPorNombre(texto);
     }
 
     public List<Producto> buscarConStockDisponible() {
@@ -171,6 +172,8 @@ public class ProductoService {
         if (producto.getCategoria() == null || producto.getCategoria().isBlank()) {
             throw new IllegalArgumentException("La categoría del producto es obligatoria");
         }
+        // Se guarda el nombre sin espacios al inicio ni al final, igual que se validó.
+        producto.setNombre(producto.getNombre().trim());
     }
 
     private void asignarCategoria(Producto producto) {

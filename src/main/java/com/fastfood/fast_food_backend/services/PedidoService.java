@@ -66,6 +66,9 @@ public class PedidoService {
         datos.setDetalles(solicitud.detalles());
         Pedido pedido = procesarPedido(datos);
         if (solicitud.telefono() != null && !solicitud.telefono().isBlank()) {
+            if (solicitud.telefono().trim().length() > MAX_TELEFONO) {
+                throw new IllegalArgumentException("El teléfono no puede tener más de " + MAX_TELEFONO + " caracteres");
+            }
             pedido.setTelefono(solicitud.telefono().trim());
         }
         return pedido;
@@ -78,9 +81,17 @@ public class PedidoService {
         }
         Pedido pedido = pedidoRepository.bloquearPorId(id)
                 .orElseThrow(() -> new RecursoNoEncontradoException("Pedido no encontrado: " + id));
+        // Un pedido entregado o cancelado ya está cerrado: sus datos de entrega no se reescriben.
+        String estadoActual = pedido.getEstado() == null ? "" : pedido.getEstado().toUpperCase(Locale.ROOT);
+        if ("ENTREGADO".equals(estadoActual) || "CANCELADO".equals(estadoActual)) {
+            throw new ReglaNegocioException("Un pedido " + estadoActual + " ya no se puede modificar");
+        }
         if (solicitud.telefono() != null) {
             if (solicitud.telefono().isBlank()) {
                 throw new IllegalArgumentException("El teléfono del pedido no puede estar vacío");
+            }
+            if (solicitud.telefono().trim().length() > MAX_TELEFONO) {
+                throw new IllegalArgumentException("El teléfono no puede tener más de " + MAX_TELEFONO + " caracteres");
             }
             pedido.setTelefono(solicitud.telefono().trim());
         }
@@ -102,6 +113,8 @@ public class PedidoService {
         pedido.setFechaActualizacion(LocalDateTime.now());
         return pedidoRepository.save(pedido);
     }
+
+    private static final int MAX_TELEFONO = 20;
 
     // Solo se avanza hacia adelante: CONFIRMADO → EN_PREPARACION → LISTO → ENTREGADO.
     private static final Map<String, String> SIGUIENTE_ESTADO = Map.of(

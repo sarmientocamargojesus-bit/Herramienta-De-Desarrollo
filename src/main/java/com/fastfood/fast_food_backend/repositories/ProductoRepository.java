@@ -26,7 +26,13 @@ public interface ProductoRepository extends JpaRepository<Producto, Long> {
     @Query("SELECT p FROM Producto p WHERE p.id = :id")
     Optional<Producto> bloquearPorId(@Param("id") Long id);
 
-    @Query("SELECT p FROM Producto p WHERE LOWER(p.nombre) LIKE LOWER(CONCAT('%', :nombre, '%'))")
+    // Cada producto con su categoría en una sola consulta (sin ella, Hibernate pide cada categoría por separado).
+    @Query("SELECT p FROM Producto p LEFT JOIN FETCH p.categoriaReferencia ORDER BY p.id")
+    List<Producto> listarConCategoria();
+
+    // El texto llega con %, _ y \ escapados: se buscan como caracteres normales, no como comodines.
+    @Query("SELECT p FROM Producto p LEFT JOIN FETCH p.categoriaReferencia "
+            + "WHERE LOWER(p.nombre) LIKE LOWER(CONCAT('%', :nombre, '%')) ESCAPE '\\' ORDER BY p.id")
     List<Producto> buscarPorNombre(@Param("nombre") String nombre);
 
     @Query("SELECT p FROM Producto p WHERE p.stock > 0")

@@ -15,6 +15,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 
+import com.fastfood.fast_food_backend.entities.Categoria;
 import com.fastfood.fast_food_backend.entities.Inventario;
 import com.fastfood.fast_food_backend.entities.Pago;
 import com.fastfood.fast_food_backend.entities.Pedido;
@@ -23,6 +24,7 @@ import com.fastfood.fast_food_backend.entities.Usuario;
 import com.fastfood.fast_food_backend.services.InventarioService;
 import com.fastfood.fast_food_backend.services.PagoService;
 import com.fastfood.fast_food_backend.services.PedidoService;
+import com.fastfood.fast_food_backend.services.ProductoService;
 
 import jakarta.persistence.EntityManagerFactory;
 
@@ -45,6 +47,8 @@ class ConsultasListadoIntegrationTest {
     @Autowired private InventarioService inventarioService;
     @Autowired private PedidoService pedidoService;
     @Autowired private PagoService pagoService;
+    @Autowired private ProductoService productoService;
+    @Autowired private CategoriaRepository categorias;
 
     private Statistics estadisticas;
 
@@ -99,6 +103,24 @@ class ConsultasListadoIntegrationTest {
         }
         estadisticas = emf.unwrap(SessionFactory.class).getStatistics();
         estadisticas.clear();
+    }
+
+    @Test
+    void elMenuSeListaConSusCategoriasEnUnaSolaConsulta() {
+        // Cada producto en una categoría distinta: es el caso en que antes se pedía cada categoría aparte.
+        List<Categoria> lista = categorias.findAll();
+        List<Producto> todos = productos.findAll();
+        for (int i = 0; i < todos.size(); i++) {
+            todos.get(i).setCategoriaReferencia(lista.get(i % lista.size()));
+        }
+        productos.saveAll(todos);
+        estadisticas.clear();
+
+        List<Producto> menu = productoService.listar();
+
+        assertEquals(FILAS, menu.size());
+        menu.forEach(p -> assertNotNull(p.getCategoriaId()));
+        assertEquals(1, estadisticas.getPrepareStatementCount());
     }
 
     @Test

@@ -21,6 +21,8 @@ public interface PedidoRepository extends JpaRepository<Pedido, Long> {
 
     List<Pedido> findByUsuarioId(Long usuarioId);
 
+    boolean existsByUsuarioId(Long usuarioId);
+
     List<Pedido> findByEstadoIgnoreCase(String estado);
 
     // Cada pedido con su cliente en una sola consulta.
