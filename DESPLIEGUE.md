@@ -113,12 +113,16 @@ Desde entonces, **cada push a `main` vuelve a desplegar** la aplicación.
 
 ## 7. Registro del despliegue
 
-Completar al publicar:
-
 | Dato | Valor |
 |---|---|
-| URL pública | `https://<nombre>.onrender.com` |
-| Fecha del primer despliegue | |
-| Región de Render | |
-| Región de Supabase | |
-| Rama desplegada | `main` |
+| URL pública | <https://fast-food-pamk.onrender.com> |
+| Servicio en Render | `fast-food` (Web Service, Docker, plan Free) |
+| Fecha del primer despliegue | 22 de noviembre de 2026 (commit `e1747aa`) |
+| Región de Render | Oregon (US West) |
+| Región de Supabase | us-west-2 (Oregón), conexión por *Session pooler* |
+| Rama desplegada | `main`, con despliegue automático en cada push |
+| Variables cargadas | `SUPABASE_DB_URL`, `SUPABASE_DB_USERNAME`, `SUPABASE_DB_PASSWORD`, `JWT_SECRET`, `JWT_ISSUER`, `JWT_EXPIRATION_MINUTES` |
+
+Comprobación tras el primer despliegue: la página de inicio carga, `/carrito` y
+`/gestion/productos/5/editar` devuelven la página de Angular, `/api/productos`
+responde con los 18 productos y `/api/categorias` sin sesión responde 401.
