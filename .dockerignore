@@ -1,0 +1,21 @@
+# Claves locales: nunca entran en la imagen.
+.env
+.env.*
+
+# Resultados de compilación y dependencias: la imagen los genera de nuevo.
+target/
+front-end/node_modules/
+front-end/dist/
+front-end/.angular/
+
+# Archivos que no se usan para construir.
+.git/
+.claude/
+.github/
+.postman/
+postman/
+01_Informe/
+docs/
+imagenes-productos/
+tmp/
+*.md
