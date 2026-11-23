@@ -39,14 +39,14 @@ describe("PanelGestion", () => {
     expect(raiz.querySelector('.correo')?.textContent).toBe('gestion@fastfood.test');
     expect(raiz.querySelector('.rol')?.textContent).toBe('Administrador');
     expect([...raiz.querySelectorAll('.grupo')].map(g => g.textContent)).toEqual(['Operación', 'Administración']);
-    expect(enlaces(raiz)).toEqual(['Resumen', 'Pedidos', 'Inventario', 'Productos', 'Categorías', 'Pagos', 'Usuarios']);
-    expect(raiz.querySelectorAll('nav a svg').length).toBe(7);
+    expect(enlaces(raiz)).toEqual(['Resumen', 'Reportes', 'Pedidos', 'Inventario', 'Productos', 'Categorías', 'Pagos', 'Usuarios']);
+    expect(raiz.querySelectorAll('nav a svg').length).toBe(8);
   });
 
   it("al empleado solo le muestra la sección de operación", async () => {
     const raiz = await crear('EMPLEADO');
     expect(raiz.querySelector('.rol')?.textContent).toBe('Empleado');
     expect([...raiz.querySelectorAll('.grupo')].map(g => g.textContent)).toEqual(['Operación']);
-    expect(enlaces(raiz)).toEqual(['Resumen', 'Pedidos', 'Inventario']);
+    expect(enlaces(raiz)).toEqual(['Resumen', 'Reportes', 'Pedidos', 'Inventario']);
   });
 });

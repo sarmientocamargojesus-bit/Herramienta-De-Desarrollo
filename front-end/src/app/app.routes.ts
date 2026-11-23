@@ -9,6 +9,8 @@ export const routes: Routes = [
     children: [
       { path: '', redirectTo: 'resumen', pathMatch: 'full' },
       { path: 'resumen', loadComponent: () => import('./pages/resumen-gestion/resumen-gestion').then(m => m.ResumenGestion) },
+      // Reportes de ventas: como el resumen, los ven el empleado y el administrador.
+      { path: 'reportes', loadComponent: () => import('./pages/reportes-gestion/reportes-gestion').then(m => m.ReportesGestion) },
       { path: 'productos', loadComponent: () => import('./pages/gestion-productos/gestion-productos').then(m => m.GestionProductos), canActivate: [rolGuard], data: { roles: ['ADMINISTRADOR'] } },
       { path: 'productos/nuevo', loadComponent: () => import('./pages/formulario-producto/formulario-producto').then(m => m.FormularioProducto), canActivate: [rolGuard], data: { roles: ['ADMINISTRADOR'] } },
       { path: 'productos/:id/editar', loadComponent: () => import('./pages/formulario-producto/formulario-producto').then(m => m.FormularioProducto), canActivate: [rolGuard], data: { roles: ['ADMINISTRADOR'] } },

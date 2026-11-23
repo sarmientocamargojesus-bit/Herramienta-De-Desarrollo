@@ -1,0 +1,111 @@
+<section class="pagina">
+  <div class="cabecera">
+    <div>
+      <h1>Reportes</h1>
+      <p class="subtitulo">Pedidos y ventas de pedidos pagados, por día, semana, mes o en total. También puedes buscar un día o un mes.</p>
+    </div>
+    <div class="periodos" role="group" aria-label="Periodo del reporte">
+      @for (o of opciones; track o.valor) {
+        <button type="button" [class.activo]="!filtro() && periodo() === o.valor"
+          [attr.aria-pressed]="!filtro() && periodo() === o.valor" (click)="elegirPeriodo(o.valor)">{{ o.texto }}</button>
+      }
+    </div>
+  </div>
+
+  <form class="barra-filtros busqueda" (submit)="buscar($event)" aria-label="Buscar un día o un mes">
+    <label for="tipo-busqueda">Buscar</label>
+    <select id="tipo-busqueda" [value]="tipoBusqueda()" (change)="tipoBusqueda.set($any($event.target).value)">
+      <option value="FECHA">Un día</option>
+      <option value="MES_ELEGIDO">Un mes</option>
+    </select>
+    @if (tipoBusqueda() === 'FECHA') {
+      <input type="date" aria-label="Día a revisar" [max]="hoy" [value]="fechaDia()"
+        (input)="fechaDia.set($any($event.target).value)" />
+    } @else {
+      <input type="month" aria-label="Mes a revisar" [max]="mesActual" [value]="fechaMes()"
+        (input)="fechaMes.set($any($event.target).value)" />
+    }
+    <button type="submit" class="boton pequeno">Ver</button>
+    @if (filtro()) {
+      <button type="button" class="boton secundario pequeno" (click)="quitarFiltro()">✕ Quitar filtro</button>
+      <p class="viendo" aria-live="polite">Viendo: <strong>{{ rango() }}</strong></p>
+    }
+  </form>
+  <app-mensaje-error [texto]="error()" [reintentable]="reintentable()" (reintentar)="cargar()" />
+
+  @if (cargando()) {
+    <app-indicador-carga />
+  } @else if (!error()) {
+    <div class="indicadores">
+      <article>
+        <p>Pedidos</p>
+        <strong>{{ totalPedidos() | number }}</strong>
+        <span>{{ rango() }}</span>
+      </article>
+      <article class="exito">
+        <p>Ventas</p>
+        <strong>S/ {{ totalVentas() | number: '1.2-2' }}</strong>
+        <span>Pedidos pagados</span>
+      </article>
+      <article class="alerta">
+        <p>Ticket promedio</p>
+        <strong>S/ {{ ticketPromedio() | number: '1.2-2' }}</strong>
+        <span>Venta por pedido</span>
+      </article>
+      <article class="peligro">
+        <p>Cancelados</p>
+        <strong>{{ cancelados() }}</strong>
+        <span>No cuentan como venta</span>
+      </article>
+    </div>
+
+    <div class="rejilla">
+      <section class="panel">
+        <div class="encabezado"><h2>Pedidos realizados</h2><span>{{ rango() }}</span></div>
+        <app-grafico-barras nombre="Pedidos realizados" [etiquetas]="etiquetas()" [valores]="pedidos()"
+          [detalles]="detalles()" color="#1d1c1a" />
+      </section>
+      <section class="panel">
+        <div class="encabezado"><h2>Ventas en soles</h2><span>{{ rango() }}</span></div>
+        <app-grafico-barras nombre="Ventas en soles" [etiquetas]="etiquetas()" [valores]="ventas()"
+          [detalles]="detalles()" formato="soles" />
+      </section>
+    </div>
+
+    @if (!ranking().length) {
+      <section class="panel"><p class="vacio">Todavía no hay ventas en este periodo.</p></section>
+    } @else {
+      <div class="rejilla">
+        <section class="panel">
+          <div class="encabezado"><h2>Ventas por producto</h2><span>Elige uno para ver su gráfico</span></div>
+          <div class="fila titulos" aria-hidden="true"><span>Producto</span><span>Unid.</span><span>Ventas</span></div>
+          <ul class="ranking">
+            @for (p of ranking(); track p.productoId; let i = $index) {
+              <li>
+                <button type="button" class="fila" [class.activo]="elegido()?.productoId === p.productoId"
+                  [attr.aria-pressed]="elegido()?.productoId === p.productoId" (click)="elegirProducto(p.productoId)">
+                  <span class="nombre">
+                    <span [title]="p.nombre">{{ i + 1 }}. {{ p.nombre }} <small>{{ p.categoria }}</small></span>
+                    <span class="barra"><span [style.width.%]="p.proporcion"></span></span>
+                  </span>
+                  <span>{{ p.unidades | number }}</span>
+                  <strong>S/ {{ p.ventas | number: '1.2-2' }}</strong>
+                </button>
+              </li>
+            }
+          </ul>
+        </section>
+
+        @if (elegido(); as e) {
+          <section class="panel">
+            <p class="categoria">{{ e.categoria }}</p>
+            <h2>{{ e.nombre }}</h2>
+            <p class="nota">{{ e.unidades | number }} {{ e.unidades === 1 ? 'unidad' : 'unidades' }} · S/ {{ e.ventas | number: '1.2-2' }} · {{ rango() }}</p>
+            <app-grafico-barras [nombre]="'Unidades de ' + e.nombre" [etiquetas]="etiquetas()"
+              [valores]="e.unidadesPorPeriodo" [detalles]="detalles()" color="#e5a03a" />
+          </section>
+        }
+      </div>
+    }
+  }
+</section>

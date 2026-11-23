@@ -26,4 +26,5 @@ WORKDIR /app
 COPY --from=backend /app/target/*.jar app.jar
 EXPOSE 8080
 # Usa como máximo el 75 % de la memoria del servicio (el plan gratuito de Render tiene 512 MB).
-ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75", "-jar", "app.jar"]
+# Hora de Lima: los servidores de Render usan UTC y las fechas de los pedidos saldrían 5 horas adelantadas.
+ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75", "-Duser.timezone=America/Lima", "-jar", "app.jar"]

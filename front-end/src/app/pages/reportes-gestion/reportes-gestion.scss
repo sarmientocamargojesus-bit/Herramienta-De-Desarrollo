@@ -1,0 +1,135 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+$tonos: (exito: v.$exito, alerta: v.$alerta, peligro: v.$rojo-oscuro);
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0 16px;
+  margin-bottom: 20px;
+
+  .subtitulo { margin-bottom: 0; }
+}
+.periodos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  background: v.$blanco;
+  border: 1px solid v.$borde-control;
+  border-radius: v.$radio-panel;
+
+  button {
+    min-height: 44px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: v.$texto-oscuro;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+
+    &.activo { background: v.$oscuro; color: v.$blanco; }
+  }
+}
+.busqueda {
+  margin: 0 0 18px;
+
+  label { font-size: 14px; font-weight: 800; }
+}
+.viendo { flex-basis: 100%; margin: 0; font-size: 14px; color: v.$texto-oscuro; }
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+
+  article {
+    display: grid;
+    gap: 6px;
+    padding: 18px;
+    background: v.$blanco;
+    border: 1px solid v.$borde-suave;
+    border-top: 4px solid v.$oscuro;
+    border-radius: v.$radio-panel;
+
+    @each $tono, $color in $tonos {
+      &.#{$tono} { border-top-color: $color; }
+    }
+  }
+  p { margin: 0; font-size: 12px; font-weight: 800; color: v.$texto-suave; @include m.mayusculas(0.08em); }
+  strong { font-size: 28px; letter-spacing: -0.03em; }
+  span { font-size: 13px; color: v.$texto-suave; }
+}
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 18px;
+  align-items: start;
+  margin-bottom: 18px;
+
+  .panel + .panel { margin-top: 0; }
+}
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-bottom: 14px;
+
+  span { font-size: 13px; color: v.$texto-suave; }
+}
+h2 { margin: 0; font-size: 18px; }
+.ranking { @include m.lista-limpia; display: grid; gap: 4px; }
+.fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px 100px;
+  gap: 8px;
+  align-items: center;
+  text-align: right;
+
+  > :first-child { text-align: left; }
+}
+.titulos {
+  padding: 0 9px 6px;
+  font-size: 11px;
+  font-weight: 800;
+  color: v.$texto-tabla;
+  @include m.mayusculas(0.08em);
+}
+button.fila {
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 1px solid v.$linea;
+  border-radius: 6px;
+  background: v.$blanco;
+  color: v.$texto;
+  font: inherit;
+  cursor: pointer;
+
+  &:hover { border-color: v.$borde-control; }
+  &.activo { background: v.$alerta-fondo; border-color: v.$alerta; }
+}
+.nombre {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+
+  > span:first-child { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  small { font-size: 11px; color: v.$texto-suave; }
+}
+.barra {
+  height: 6px;
+  border-radius: 3px;
+  background: v.$linea-suave;
+
+  span { display: block; height: 100%; border-radius: 3px; background: v.$rojo; }
+}
+.categoria { margin: 0 0 4px; font-size: 12px; font-weight: 800; color: v.$rojo-acento; @include m.mayusculas(0.08em); }
+.nota { margin: 4px 0 14px; font-size: 14px; color: v.$texto-suave; }

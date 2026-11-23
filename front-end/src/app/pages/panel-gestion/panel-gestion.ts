@@ -9,6 +9,7 @@ interface Seccion { ruta: string; texto: string; icono: string; }
 // Trazos SVG (24×24) de cada ícono del menú lateral.
 const ICONOS = {
   resumen: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+  reportes: 'M3 3v18h18M7 15l4-4 3 3 6-7',
   pedidos: 'M6 3h12v18l-3-2-3 2-3-2-3 2V3zM9 8h6M9 12h6',
   inventario: 'M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10',
   productos: 'M3 12V4h8l10 10-8 8-10-10zM7.5 7.5h.01',
@@ -26,6 +27,7 @@ export class PanelGestion {
   // Operación: lo que comparten empleado y administrador. Administración: solo el administrador.
   readonly operacion: Seccion[] = [
     { ruta: '/gestion/resumen', texto: 'Resumen', icono: ICONOS.resumen },
+    { ruta: '/gestion/reportes', texto: 'Reportes', icono: ICONOS.reportes },
     { ruta: '/gestion/pedidos', texto: 'Pedidos', icono: ICONOS.pedidos },
     { ruta: '/gestion/inventario', texto: 'Inventario', icono: ICONOS.inventario },
   ];
