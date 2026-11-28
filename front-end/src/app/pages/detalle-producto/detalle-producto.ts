@@ -3,7 +3,7 @@ import { SesionService } from '../../services/sesion.service';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
-import { AvisosService } from '../../services/avisos.service';
+import { PanelCarritoService } from '../../services/panel-carrito.service';
 import { CarritoService } from '../../services/carrito.service';
 import { CatalogoService } from '../../services/catalogo.service';
 import { esReintentable, mensajeError } from '../../shared/errores';
@@ -14,7 +14,7 @@ import { MensajeError } from '../../shared/mensaje-error/mensaje-error';
 import { SelectorCantidad } from '../../shared/selector-cantidad/selector-cantidad';
 @Component({ imports: [DecimalPipe, RouterLink, IndicadorCarga, MensajeError, ImagenProducto, SelectorCantidad], selector: 'app-detalle-producto', templateUrl: './detalle-producto.html', styleUrl: './detalle-producto.scss' })
 export class DetalleProducto implements OnInit {
-  private readonly ruta = inject(ActivatedRoute); private readonly catalogo = inject(CatalogoService); private readonly carrito = inject(CarritoService); private readonly avisos = inject(AvisosService);
+  private readonly ruta = inject(ActivatedRoute); private readonly catalogo = inject(CatalogoService); private readonly carrito = inject(CarritoService); private readonly panel = inject(PanelCarritoService);
   readonly puedeComprar = inject(SesionService).puedeComprar;
   readonly producto = signal<Producto | null>(null); readonly cargando = signal(true); readonly error = signal(''); readonly reintentable = signal(false);
   readonly cantidad = signal(1);
@@ -26,5 +26,5 @@ export class DetalleProducto implements OnInit {
     forkJoin({ producto: this.catalogo.producto(id), categorias: this.catalogo.categorias() }).subscribe({ next: ({ producto: p, categorias }) => { this.producto.set(p); this.disponible.set(p.categoriaId == null || categorias.some(c => c.id === p.categoriaId)); this.cargando.set(false); }, error: e => { this.error.set(mensajeError(e)); this.reintentable.set(esReintentable(e)); this.cargando.set(false); } }); }
   maximo(p: Producto): number { return Math.min(p.stock, 100); }
   agregar(): void { const p = this.producto(); if (!p) return; const cantidad = this.cantidad(); this.reintentable.set(false); this.error.set('');
-    try { this.carrito.agregar(p, cantidad).subscribe({ next: () => { this.cantidad.set(1); this.avisos.exito(`${cantidad} × ${p.nombre} se agregó al carrito.`, 4000, { texto: 'Ver carrito', ruta: '/carrito' }); }, error: e => this.error.set(mensajeError(e)) }); } catch (e) { this.error.set(mensajeError(e)); } }
+    try { this.carrito.agregar(p, cantidad).subscribe({ next: () => { this.cantidad.set(1); this.panel.abrir(); }, error: e => this.error.set(mensajeError(e)) }); } catch (e) { this.error.set(mensajeError(e)); } }
 }

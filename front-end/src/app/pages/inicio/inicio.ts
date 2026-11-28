@@ -2,7 +2,7 @@ import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { catchError, debounceTime, distinctUntilChanged, forkJoin, map, Observable, of, switchMap, tap } from 'rxjs';
-import { AvisosService } from '../../services/avisos.service';
+import { PanelCarritoService } from '../../services/panel-carrito.service';
 import { CarritoService } from '../../services/carrito.service';
 import { CatalogoService } from '../../services/catalogo.service';
 import { esReintentable, mensajeError } from '../../shared/errores';
@@ -25,7 +25,7 @@ import { Vitrina } from '../../components/vitrina/vitrina';
 export class Inicio implements OnInit {
   private readonly api = inject(CatalogoService);
   private readonly carrito = inject(CarritoService);
-  private readonly avisos = inject(AvisosService);
+  private readonly panel = inject(PanelCarritoService);
   readonly productos = signal<Producto[]>([]);
   readonly categorias = signal<{ label: string; value: string }[]>([{ label: 'Todos', value: 'TODAS' }]);
   readonly seleccion = signal('TODAS');
@@ -92,7 +92,8 @@ export class Inicio implements OnInit {
     this.reintentable.set(false);
     try {
       this.carrito.agregar(producto).subscribe({
-        next: () => { this.avisos.exito(`${producto.nombre} se agregó al carrito.`, 4000, { texto: 'Ver carrito', ruta: '/carrito' }); this.error.set(''); },
+        // Al agregar se abre el panel lateral con el pedido.
+        next: () => { this.panel.abrir(); this.error.set(''); },
         error: error => this.error.set(mensajeError(error))
       });
     } catch (error) { this.error.set(mensajeError(error)); }

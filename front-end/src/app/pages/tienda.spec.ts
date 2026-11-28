@@ -4,7 +4,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { AvisosService } from '../services/avisos.service';
+import { PanelCarritoService } from '../services/panel-carrito.service';
 import { CarritoService } from '../services/carrito.service';
 import { Checkout } from './checkout/checkout';
 import { DetalleProducto } from './detalle-producto/detalle-producto';
@@ -64,8 +64,8 @@ describe('Mejoras de la tienda', () => {
     detalle.agregar();
 
     expect(TestBed.inject(CarritoService).items()[0].cantidad).toBe(3);
-    expect(TestBed.inject(AvisosService).mensaje()).toBe('3 × Papas Fuego se agregó al carrito.');
-    expect(TestBed.inject(AvisosService).enlace()).toEqual({ texto: 'Ver carrito', ruta: '/carrito' });
+    // En lugar de un aviso, se abre el panel lateral con el pedido.
+    expect(TestBed.inject(PanelCarritoService).abierto()).toBe(true);
     expect(detalle.cantidad()).toBe(1);
   });
 
