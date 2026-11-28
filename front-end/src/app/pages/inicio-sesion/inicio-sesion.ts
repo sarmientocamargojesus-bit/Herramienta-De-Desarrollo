@@ -49,8 +49,9 @@ export class InicioSesion {
     });
   }
 
+  // Vuelve a la página de la que vino (el carrito envía volver=/carrito); si no hay ninguna, va al inicio.
   private irDestino(): void {
     const destino = this.route.snapshot.queryParamMap.get('volver');
-    void this.router.navigateByUrl(destino?.startsWith('/') && !destino.startsWith('//') ? destino : '/carrito');
+    void this.router.navigateByUrl(destino?.startsWith('/') && !destino.startsWith('//') ? destino : '/');
   }
 }
