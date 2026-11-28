@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.fastfood.fast_food_backend.entities.Inventario;
 import com.fastfood.fast_food_backend.entities.Producto;
@@ -14,6 +15,9 @@ import com.fastfood.fast_food_backend.repositories.ProductoRepository;
 
 @Service
 public class InventarioService {
+
+    /** Unidades que se pueden agregar o quitar en un solo ajuste (evita errores de tipeo como 10000 en vez de 10). */
+    static final int MAX_AJUSTE = 1000;
 
     private final InventarioRepository inventarioRepository;
     private final ProductoRepository productoRepository;
@@ -126,6 +130,34 @@ public class InventarioService {
             inventario.setFechaStockBajo(null);
         }
         return inventarioRepository.save(inventario);
+    }
+
+    /**
+     * Agrega (cantidad positiva) o quita (negativa) unidades del stock del producto de este inventario.
+     * Bloquea la fila del producto, igual que el checkout y los pagos, para que una venta simultánea
+     * no se pierda, y actualiza las fechas de stock bajo y agotado.
+     */
+    @Transactional
+    public Inventario ajustarStock(Long id, Integer cantidad) {
+        if (cantidad == null || cantidad == 0) {
+            throw new IllegalArgumentException("Indica cuántas unidades agregar o quitar");
+        }
+        if (Math.abs(cantidad) > MAX_AJUSTE) {
+            throw new IllegalArgumentException("Se pueden agregar o quitar como máximo " + MAX_AJUSTE + " unidades a la vez");
+        }
+        Inventario inventario = buscarPorId(id);
+        Producto producto = productoRepository.bloquearPorId(inventario.getProducto().getId())
+                .orElseThrow(() -> new RecursoNoEncontradoException("Producto no encontrado"));
+        int stockAnterior = producto.getStock();
+        int nuevo = stockAnterior + cantidad;
+        if (nuevo < 0) {
+            throw new ReglaNegocioException("No puedes quitar " + Math.abs(cantidad) + " unidades: solo quedan "
+                    + stockAnterior + " de " + producto.getNombre());
+        }
+        producto.setStock(nuevo);
+        productoRepository.save(producto);
+        registrarCambioDeStock(producto, stockAnterior);
+        return buscarPorId(id);
     }
 
     public void eliminar(Long id) {

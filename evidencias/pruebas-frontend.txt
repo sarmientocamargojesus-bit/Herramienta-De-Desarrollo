@@ -1,9 +1,10 @@
 Pruebas automáticas del frontend (Angular 22, Vitest, jsdom)
 Comando: cd front-end; npx ng test --watch=false
-Fecha: 2026-11-27 22:20 (hora de Lima)
+Fecha: 2026-11-27 23:58 (hora de Lima)
 
 ✓ src/app/app.spec.ts > App > contiene el punto de entrada de rutas
 ✓ src/app/components/catalogo-productos/catalogo-productos.spec.ts > CatalogoProductos > muestra los productos recibidos
+✓ src/app/components/encabezado/encabezado.spec.ts > Encabezado > al salir cierra la sesión y lleva al inicio
 ✓ src/app/components/encabezado/encabezado.spec.ts > Encabezado > should create
 ✓ src/app/components/filtro-categorias/filtro-categorias.spec.ts > FiltroCategorias > muestra las categorías recibidas
 ✓ src/app/components/pie-pagina/pie-pagina.spec.ts > PiePagina > should create
@@ -26,6 +27,12 @@ Fecha: 2026-11-27 22:20 (hora de Lima)
 ✓ src/app/pages/avisos-gestion.spec.ts > Avisos de éxito en gestión > avisa que la categoría se guardó después de la respuesta de la API
 ✓ src/app/pages/avisos-gestion.spec.ts > Avisos de éxito en gestión > no avisa éxito si la API rechaza la eliminación
 ✓ src/app/pages/cambio-rol/cambio-rol.spec.ts > CambioRol > should create
+✓ src/app/pages/carrito-pedidos.spec.ts > Carrito y Mis pedidos > desde el historial, volver a pedir lleva al carrito con los productos
+✓ src/app/pages/carrito-pedidos.spec.ts > Carrito y Mis pedidos > el carrito sugiere acompañamientos que todavía no están en el pedido
+✓ src/app/pages/carrito-pedidos.spec.ts > Carrito y Mis pedidos > el cliente ve el pago simulado y el botón para volver a pedir
+✓ src/app/pages/carrito-pedidos.spec.ts > Carrito y Mis pedidos > el empleado no pide el pago (no tiene permiso) ni ve volver a pedir
+✓ src/app/pages/carrito-pedidos.spec.ts > Carrito y Mis pedidos > la barra de progreso marca lo hecho y el paso actual
+✓ src/app/pages/carrito-pedidos.spec.ts > Carrito y Mis pedidos > volver a pedir agrega lo que hay en stock y avisa lo que se agotó
 ✓ src/app/pages/carrito/carrito.spec.ts > Carrito > should create
 ✓ src/app/pages/checkout/checkout.spec.ts > Checkout > permite confirmar por recojo después de intentar domicilio sin dirección
 ✓ src/app/pages/checkout/checkout.spec.ts > Checkout > should create
@@ -52,7 +59,10 @@ Fecha: 2026-11-27 22:20 (hora de Lima)
 ✓ src/app/pages/filtros-gestion.spec.ts > Filtros de las tablas de gestión > Productos filtra por nombre sin tildes y por categoría, y muestra el contador
 ✓ src/app/pages/filtros-gestion.spec.ts > Filtros de las tablas de gestión > Usuarios filtra por rol y por correo
 ✓ src/app/pages/formulario-categoria/formulario-categoria.spec.ts > FormularioCategoria > should create
-✓ src/app/pages/formulario-inventario/formulario-inventario.spec.ts > FormularioInventario > should create
+✓ src/app/pages/formulario-inventario/formulario-inventario.spec.ts > FormularioInventario: agregar o quitar stock > agrega unidades y muestra el stock nuevo antes de guardar
+✓ src/app/pages/formulario-inventario/formulario-inventario.spec.ts > FormularioInventario: agregar o quitar stock > no deja quitar más de lo que hay
+✓ src/app/pages/formulario-inventario/formulario-inventario.spec.ts > FormularioInventario: agregar o quitar stock > quitar envía la cantidad en negativo
+✓ src/app/pages/formulario-inventario/formulario-inventario.spec.ts > FormularioInventario: agregar o quitar stock > rechaza una cantidad vacía o mayor que el límite
 ✓ src/app/pages/formulario-producto/formulario-producto.spec.ts > FormularioProducto > muestra un mensaje específico en cada campo inválido
 ✓ src/app/pages/formulario-producto/formulario-producto.spec.ts > FormularioProducto > should create
 ✓ src/app/pages/gestion-categorias/gestion-categorias.spec.ts > GestionCategorias > should create
@@ -100,6 +110,10 @@ Fecha: 2026-11-27 22:20 (hora de Lima)
 ✓ src/app/pages/gestion-usuarios/gestion-usuarios.spec.ts > GestionUsuarios > should create
 ✓ src/app/pages/inicio-sesion/inicio-sesion.spec.ts > InicioSesion > indica credenciales incorrectas en lugar de sesión vencida
 ✓ src/app/pages/inicio-sesion/inicio-sesion.spec.ts > InicioSesion > should create
+✓ src/app/pages/inicio-sesion/inicio-sesion.spec.ts > InicioSesion: destino después de entrar > el personal va al panel de gestión
+✓ src/app/pages/inicio-sesion/inicio-sesion.spec.ts > InicioSesion: destino después de entrar > un cliente que entra desde el carrito vuelve al carrito
+✓ src/app/pages/inicio-sesion/inicio-sesion.spec.ts > InicioSesion: destino después de entrar > un cliente que entra desde el encabezado va al inicio, no al carrito
+✓ src/app/pages/inicio-sesion/inicio-sesion.spec.ts > InicioSesion: destino después de entrar > un destino de otro sitio se ignora y va al inicio
 ✓ src/app/pages/inicio/inicio.spec.ts > Inicio > al borrar la búsqueda vuelve a mostrar todo el menú
 ✓ src/app/pages/inicio/inicio.spec.ts > Inicio > cancela la búsqueda anterior cuando cambia el texto
 ✓ src/app/pages/inicio/inicio.spec.ts > Inicio > espera a que se deje de escribir y busca una sola vez
@@ -181,5 +195,5 @@ Fecha: 2026-11-27 22:20 (hora de Lima)
 ✓ src/app/shared/validadores.spec.ts > Validadores personalizados > camposIguales marca el grupo cuando la confirmación es distinta
 ✓ src/app/shared/validadores.spec.ts > Validadores personalizados > noSoloEspacios rechaza un texto formado solo por espacios
 
-Test Files  53 passed (53)
-Tests  178 passed (178)
+Test Files  54 passed (54)
+Tests  192 passed (192)

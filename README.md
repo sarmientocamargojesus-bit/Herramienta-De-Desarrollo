@@ -21,7 +21,7 @@ minuto en abrir. El detalle del despliegue está en [DESPLIEGUE.md](DESPLIEGUE.m
 | Código del backend Spring Boot | `src/` y `pom.xml` |
 | Código del frontend Angular | `front-end/` |
 | Scripts de la base de datos | [`database/`](#base-de-datos): esquema completo, datos iniciales y seguridad de Supabase |
-| Colección final de pruebas de API | [`postman/`](#colección-de-postman): colección con 67 peticiones y pruebas automáticas, y entornos local y Render |
+| Colección final de pruebas de API | [`postman/`](#colección-de-postman): colección con 71 peticiones y pruebas automáticas, y entornos local y Render |
 | Descripción, tecnologías y requisitos | [Descripción del sistema](#descripción-del-sistema), [Tecnologías y versiones](#tecnologías-y-versiones) y [Requisitos previos](#requisitos-previos) |
 | Instalación, configuración y ejecución | [Puesta en marcha rápida](#puesta-en-marcha-rápida) y [Ejecutar la aplicación](#ejecutar-la-aplicación) |
 | Flujo de prueba | [Flujo de prueba para la evaluación](#flujo-de-prueba-para-la-evaluación) |
@@ -622,6 +622,7 @@ publicarse en GitHub. actualmente ese acceso directo no forma parte de la arquit
 | GET/PUT/DELETE | `/api/inventarios/{id}` | Consultar, actualizar o eliminar una configuración |
 | GET | `/api/inventarios/producto/{productoId}` | Consultar inventario por producto |
 | GET | `/api/inventarios/bajo-minimo` | Listar productos cuyo stock llegó al mínimo |
+| PUT | `/api/inventarios/{id}/stock` | Agregar (`{"cantidad": 10}`) o quitar (`{"cantidad": -3}`) unidades del stock; empleado o administrador; hasta 1000 por ajuste y nunca por debajo de 0 |
 | GET | `/api/carrito` | Consultar la selección guardada del cliente y la fecha en que agregó cada producto |
 | POST | `/api/carrito/importar` | Asociar al cliente autenticado la selección conservada por el navegador invitado |
 | PUT | `/api/carrito/productos/{productoId}` | Establecer la cantidad de un producto en el carrito |
@@ -757,7 +758,7 @@ npm run build
 
 ### Colección de Postman
 
-`postman/collections/Fast-Food-API.postman_collection.json` contiene 67
+`postman/collections/Fast-Food-API.postman_collection.json` contiene 71
 peticiones en 9 carpetas, en el orden de uso real del sistema:
 
 1. **Autenticación:** login, contraseña incorrecta y ruta protegida sin token.

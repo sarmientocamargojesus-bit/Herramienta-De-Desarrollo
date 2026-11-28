@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.fastfood.fast_food_backend.dto.AjusteStockRequest;
 import com.fastfood.fast_food_backend.entities.Inventario;
 import com.fastfood.fast_food_backend.services.InventarioService;
 
@@ -55,6 +56,15 @@ public class InventarioController {
     @PutMapping("/{id}")
     public Inventario actualizar(@PathVariable Long id, @RequestBody Inventario inventario) {
         return inventarioService.actualizar(id, inventario);
+    }
+
+    // Agrega o quita unidades del stock (empleado y administrador, según SeguridadConfig).
+    @PutMapping("/{id}/stock")
+    public Inventario ajustarStock(@PathVariable Long id, @RequestBody AjusteStockRequest solicitud) {
+        if (solicitud == null) {
+            throw new IllegalArgumentException("Indica cuántas unidades agregar o quitar");
+        }
+        return inventarioService.ajustarStock(id, solicitud.cantidad());
     }
 
     @DeleteMapping("/{id}")

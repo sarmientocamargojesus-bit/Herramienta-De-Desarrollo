@@ -1,7 +1,7 @@
 <section class="pagina">
   <h1>Inventario</h1>
   <p class="subtitulo">
-    El stock actual pertenece al producto. Aquí se consulta el mínimo y las fechas de alerta.
+    Stock de cada producto y sus alertas. Desde "Ajustar stock" agregas o quitas unidades.
   </p>
   <app-mensaje-error [texto]="error()" [reintentable]="reintentable()" (reintentar)="cargar()" />
   @if (cargando() && !inventarios().length) {
@@ -80,7 +80,7 @@
                   <a
                     class="boton secundario pequeno"
                     [routerLink]="['/gestion/inventario', i.id, 'editar']"
-                    >Ajustar mínimo</a
+                    >Ajustar stock</a
                   >
                 </td>
               </tr>

@@ -1,9 +1,9 @@
 <section class="pagina">
   <a class="volver" routerLink="/gestion/inventario">← Inventario</a>
-  <h1>Ajustar stock mínimo</h1>
+  <h1>Ajustar stock</h1>
   <p class="subtitulo">
-    Cuando el stock llega a este mínimo, el producto aparece como «Stock bajo» en Inventario y en el
-    Resumen.
+    Agrega las unidades que llegaron o quita las que ya no están disponibles. El stock nuevo se
+    refleja al instante en la tienda.
   </p>
   <app-mensaje-error [texto]="error()" />
   @if (cargando()) {
@@ -18,7 +18,7 @@
           <dd>{{ i.producto.categoria }}</dd>
           <dt>Stock actual</dt>
           <dd>{{ i.producto.stock }} unidades</dd>
-          <dt>Mínimo actual</dt>
+          <dt>Stock mínimo</dt>
           <dd>{{ i.stockMinimo }}</dd>
           <dt>Estado</dt>
           <dd><app-etiqueta-estado [valor]="estado(i.producto.stock, i.stockMinimo)" /></dd>
@@ -26,29 +26,45 @@
       </section>
 
       <form class="formulario panel" [formGroup]="form" (ngSubmit)="guardar()">
+        <fieldset class="operacion">
+          <legend>¿Qué quieres hacer?</legend>
+          <label [class.activa]="form.controls.operacion.value === 'AGREGAR'"
+            ><input type="radio" formControlName="operacion" value="AGREGAR" />+ Agregar stock</label
+          >
+          <label [class.activa]="form.controls.operacion.value === 'QUITAR'"
+            ><input type="radio" formControlName="operacion" value="QUITAR" />− Quitar stock</label
+          >
+        </fieldset>
+
         <label class="campo"
-          >Nuevo stock mínimo<input
+          >Cantidad de unidades<input
             type="number"
-            min="0"
+            min="1"
+            [max]="maximo"
             step="1"
-            formControlName="stockMinimo"
+            formControlName="cantidad"
             required
           />
-          @if (form.controls.stockMinimo.touched && form.controls.stockMinimo.errors; as e) {
+          @if (form.controls.cantidad.touched && form.controls.cantidad.errors; as e) {
             <span class="ayuda">{{
-              e['required'] ? 'Ingresa el stock mínimo.' : 'Usa un número entero de 0 o más.'
+              e['required'] ? 'Ingresa la cantidad.' : e['max'] ? 'Como máximo ' + maximo + ' unidades a la vez.' : 'Usa un número entero de 1 o más.'
             }}</span>
           }
         </label>
-        @if (vistaPrevia(); as previo) {
-          <p class="previo">
-            Con este mínimo el producto quedará como <app-etiqueta-estado [valor]="previo" />
-          </p>
+
+        @if (nuevoStock() !== null) {
+          @if (quitaDeMas()) {
+            <p class="previo error" role="status">Solo hay {{ i.producto.stock }} unidades: no puedes quitar más.</p>
+          } @else {
+            <p class="previo" role="status">
+              Stock nuevo: <strong>{{ nuevoStock() }} unidades</strong>
+              <app-etiqueta-estado [valor]="estado(nuevoStock()!, i.stockMinimo)" />
+            </p>
+          }
         }
-        <p class="nota">Las fechas de stock bajo y agotado las calcula el backend al guardar.</p>
         <div class="acciones">
-          <button class="boton primario" [disabled]="enviando()">
-            {{ enviando() ? 'Guardando…' : 'Guardar mínimo' }}</button
+          <button class="boton primario" [disabled]="enviando() || quitaDeMas()">
+            {{ enviando() ? 'Guardando…' : 'Guardar stock' }}</button
           ><a class="boton secundario" routerLink="/gestion/inventario">Cancelar</a>
         </div>
       </form>

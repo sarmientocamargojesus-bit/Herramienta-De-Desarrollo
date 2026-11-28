@@ -11,7 +11,8 @@ export class GestionService {
   inventarios() { return this.http.get<Inventario[]>(`${this.api}/inventarios`); }
   inventariosBajoMinimo() { return this.http.get<Inventario[]>(`${this.api}/inventarios/bajo-minimo`); }
   inventario(id: number) { return this.http.get<Inventario>(`${this.api}/inventarios/${id}`); }
-  actualizarMinimo(id: number, stockMinimo: number) { return this.http.put<Inventario>(`${this.api}/inventarios/${id}`, { stockMinimo }); }
+  // Agrega (cantidad positiva) o quita (negativa) unidades del stock del producto.
+  ajustarStock(id: number, cantidad: number) { return this.http.put<Inventario>(`${this.api}/inventarios/${id}/stock`, { cantidad }); }
   pagos() { return this.http.get<Pago[]>(`${this.api}/pagos`); }
   usuarios() { return this.http.get<Usuario[]>(`${this.api}/usuarios`); }
   // Anular elimina el pago: el backend devuelve el stock y deja el pedido CANCELADO.

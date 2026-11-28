@@ -1,17 +1,17 @@
 # Evidencias de funcionamiento y pruebas
 
-Generadas el 27 de noviembre de 2026 sobre el código de la rama `main`.
+Generadas el 27 de noviembre de 2026 sobre el código de la rama `main` (resultados de las pruebas actualizados con el ajuste de stock desde Inventario).
 
 ## Resultados de las pruebas
 
 | Archivo | Qué prueba | Resultado |
 |---|---|---|
-| [pruebas-backend.txt](pruebas-backend.txt) | Pruebas del backend con JUnit 5, Mockito y MockMvc sobre H2 en memoria: servicios, controladores, seguridad JWT por rol, transacciones de stock, checkout, pagos y reportes | **149 pruebas, 0 fallas** |
-| [pruebas-frontend.txt](pruebas-frontend.txt) | Pruebas del frontend Angular con Vitest: componentes, servicios, guardas, interceptor, formularios y reportes | **178 pruebas en 53 archivos, 0 fallas** |
-| [pruebas-api-postman.txt](pruebas-api-postman.txt) | Colección completa de Postman ejecutada con Newman contra el backend local, sobre una base PostgreSQL creada con los scripts de `database/` | **67 peticiones, 112 verificaciones, 0 fallas** |
+| [pruebas-backend.txt](pruebas-backend.txt) | Pruebas del backend con JUnit 5, Mockito y MockMvc sobre H2 en memoria: servicios, controladores, seguridad JWT por rol, transacciones de stock, checkout, pagos y reportes | **154 pruebas, 0 fallas** |
+| [pruebas-frontend.txt](pruebas-frontend.txt) | Pruebas del frontend Angular con Vitest: componentes, servicios, guardas, interceptor, formularios y reportes | **192 pruebas en 54 archivos, 0 fallas** |
+| [pruebas-api-postman.txt](pruebas-api-postman.txt) | Colección completa de Postman ejecutada con Newman contra el backend local, sobre una base PostgreSQL creada con los scripts de `database/` | **71 peticiones, 119 verificaciones, 0 fallas** |
 | [pruebas-api-render.txt](pruebas-api-render.txt) | Carpeta "Catálogo público" de la misma colección contra la aplicación desplegada en Render (solo lectura) | **10 peticiones, 19 verificaciones, 0 fallas** |
 
-La colección de Postman se ejecutó dos veces seguidas sobre la misma base con el mismo resultado: crea sus propios datos con correos únicos, así que puede repetirse.
+La colección de Postman crea sus propios datos con correos únicos, así que puede ejecutarse varias veces sobre la misma base.
 
 La base de la prueba local se creó con `database/01-esquema.sql` y `database/02-datos-iniciales.sql`, y el backend arrancó con `spring.jpa.hibernate.ddl-auto=validate`: Hibernate confirmó que el esquema coincide con las entidades.
 

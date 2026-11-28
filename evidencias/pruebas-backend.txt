@@ -1,33 +1,34 @@
 Pruebas automáticas del backend (JUnit 5, Mockito, MockMvc, H2 en memoria)
 Comando: .\mvnw.cmd test
-Fecha: 2026-11-27 22:18 (hora de Lima)
+Fecha: 2026-11-27 23:57 (hora de Lima)
 
-config.InicializadorDatosTest                           Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.318 s
-controllers.ImagenProductoCacheIntegrationTest          Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 24.62 s
-controllers.ImagenProductoControllerTest                Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.528 s
-controllers.ProductoControllerTest                      Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.523 s
-controllers.RutaInexistenteTest                         Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.777 s
-controllers.RutasFrontendControllerTest                 Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.254 s
-controllers.SolicitudIncompletaTest                     Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.001 s
-repositories.ConsultasListadoIntegrationTest            Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.033 s
-repositories.ProductoJpqlIntegrationTest                Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.100 s
-security.CorreccionesBackendIntegrationTest             Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.613 s
-security.JwtIntegrationTest                             Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.974 s
-security.PagoIntegridadIntegrationTest                  Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.455 s
-security.PedidoIntegridadIntegrationTest                Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.270 s
-security.RegistroCatalogoIntegrationTest                Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.779 s
-security.RegistroUsuarioIntegrationTest                 Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.944 s
-security.RevisionBackendIntegrationTest                 Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.468 s
-security.SeguridadIntegrationTest                       Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.739 s
-security.TokenVigenteIntegrationTest                    Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.058 s
-services.CheckoutCarritoIntegrationTest                 Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.192 s
-services.ImagenProductoIntegrationTest                  Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.074 s
-services.NuevasEntidadesIntegrationTest                 Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.508 s
-services.PedidoServiceTest                              Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.545 s
-services.PedidoTransaccionIntegrationTest               Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.171 s
-services.ProductoServiceTest                            Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.167 s
-services.ReporteVentasIntegrationTest                   Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.691 s
-services.StockConcurrenteIntegrationTest                Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.680 s
+config.InicializadorDatosTest                           Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.540 s
+controllers.ImagenProductoCacheIntegrationTest          Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.41 s
+controllers.ImagenProductoControllerTest                Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.491 s
+controllers.ProductoControllerTest                      Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.227 s
+controllers.RutaInexistenteTest                         Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.357 s
+controllers.RutasFrontendControllerTest                 Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.069 s
+controllers.SolicitudIncompletaTest                     Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.617 s
+repositories.ConsultasListadoIntegrationTest            Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.981 s
+repositories.ProductoJpqlIntegrationTest                Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.317 s
+security.CorreccionesBackendIntegrationTest             Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.541 s
+security.JwtIntegrationTest                             Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.584 s
+security.PagoIntegridadIntegrationTest                  Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.491 s
+security.PedidoIntegridadIntegrationTest                Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.634 s
+security.RegistroCatalogoIntegrationTest                Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.632 s
+security.RegistroUsuarioIntegrationTest                 Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.798 s
+security.RevisionBackendIntegrationTest                 Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.951 s
+security.SeguridadIntegrationTest                       Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.933 s
+security.TokenVigenteIntegrationTest                    Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.000 s
+services.AjusteStockIntegrationTest                     Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.137 s
+services.CheckoutCarritoIntegrationTest                 Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.265 s
+services.ImagenProductoIntegrationTest                  Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.069 s
+services.NuevasEntidadesIntegrationTest                 Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.468 s
+services.PedidoServiceTest                              Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.555 s
+services.PedidoTransaccionIntegrationTest               Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.130 s
+services.ProductoServiceTest                            Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.180 s
+services.ReporteVentasIntegrationTest                   Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.540 s
+services.StockConcurrenteIntegrationTest                Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.484 s
 
-Total: Tests run: 149, Failures: 0, Errors: 0, Skipped: 0
+Total: Tests run: 154, Failures: 0, Errors: 0, Skipped: 0
 BUILD SUCCESS
