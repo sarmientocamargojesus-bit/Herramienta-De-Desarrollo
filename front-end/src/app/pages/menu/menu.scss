@@ -1,0 +1,208 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+.menu {
+  @include m.contenedor;
+  padding: 28px 24px 88px;
+}
+.ruta {
+  font-size: 13px;
+  color: v.$texto-suave;
+
+  a {
+    color: v.$rojo-enlace;
+    text-decoration: none;
+  }
+}
+.cabeza {
+  margin: 18px 0 26px;
+
+  h1 {
+    margin: 10px 0 0;
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    line-height: 0.95;
+    letter-spacing: -0.06em;
+    font-weight: 1000;
+
+    em {
+      font-style: normal;
+      color: v.$rojo-titulo;
+    }
+  }
+}
+.eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 900;
+  color: v.$rojo-acento;
+  @include m.mayusculas(0.16em);
+}
+.bajada {
+  margin: 12px 0 0;
+  color: v.$texto-gris;
+}
+.contenido {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  align-items: flex-start;
+}
+.categorias {
+  flex: 1 1 220px;
+  max-width: 260px;
+  position: sticky;
+  top: 20px;
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  background: v.$blanco;
+  border: 1px solid v.$borde;
+  border-radius: 14px;
+
+  button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: v.$texto;
+    font: inherit;
+    font-weight: 800;
+    text-align: left;
+    cursor: pointer;
+
+    span {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: v.$crema;
+      font-size: 12px;
+    }
+    &:hover {
+      background: v.$crema;
+    }
+    &.activa {
+      background: v.$oscuro;
+      color: v.$blanco;
+
+      span {
+        background: rgb(255 255 255 / 18%);
+      }
+    }
+  }
+}
+.titulo-lista {
+  margin: 6px 10px 8px;
+  font-size: 11px;
+  font-weight: 800;
+  color: v.$texto-tabla;
+  @include m.mayusculas(0.1em);
+}
+.resultados {
+  flex: 999 1 600px;
+  min-width: 0;
+}
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: v.$blanco;
+  border: 1px solid v.$borde;
+  border-radius: 14px;
+
+  input,
+  select {
+    min-height: 44px;
+    border: 1px solid v.$borde-control;
+    border-radius: 999px;
+    padding: 0 16px;
+    background: #f8f4ee;
+    font: inherit;
+    font-size: 14px;
+  }
+}
+.buscador {
+  flex: 1 1 240px;
+
+  input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.orden {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  color: v.$texto-oscuro;
+}
+.total {
+  margin-left: auto;
+  font-size: 13px;
+  color: v.$texto-suave;
+}
+.grupo {
+  margin-top: 28px;
+
+  h2 {
+    margin: 0;
+    font-size: 24px;
+    letter-spacing: -0.03em;
+
+    span {
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0;
+      color: v.$texto-suave;
+    }
+  }
+}
+.estado {
+  padding: 28px 0;
+  color: v.$texto-gris;
+}
+
+// En pantallas angostas las categorías pasan a ser una fila de botones que se desliza.
+@include m.hasta(tabla) {
+  .categorias {
+    position: static;
+    flex-basis: 100%;
+    max-width: none;
+    display: flex;
+    overflow-x: auto;
+    padding: 0;
+    background: none;
+    border: 0;
+
+    button {
+      flex: none;
+      border: 1px solid v.$borde-control;
+      border-radius: 999px;
+      background: v.$blanco;
+    }
+  }
+  .titulo-lista {
+    display: none;
+  }
+}
+@include m.hasta(chico) {
+  .menu {
+    padding: 20px 16px 64px;
+  }
+  .total {
+    margin-left: 0;
+  }
+}

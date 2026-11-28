@@ -12,7 +12,7 @@ import { DetallePedido } from './detalle-pedido/detalle-pedido';
 import { DetalleProducto } from './detalle-producto/detalle-producto';
 import { GestionPagos } from './gestion-pagos/gestion-pagos';
 import { GestionPedidos } from './gestion-pedidos/gestion-pedidos';
-import { Inicio } from './inicio/inicio';
+import { Menu } from './menu/menu';
 
 @Component({ template: '' })
 class Destino {}
@@ -98,7 +98,7 @@ describe('Correcciones del frontend', () => {
   });
 
   it('el menú oculta los productos de categorías inactivas', () => {
-    const fixture = TestBed.createComponent(Inicio);
+    const fixture = TestBed.createComponent(Menu);
     fixture.detectChanges();
     const http = TestBed.inject(HttpTestingController);
     http.expectOne('/api/productos').flush([

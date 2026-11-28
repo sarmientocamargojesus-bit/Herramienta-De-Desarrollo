@@ -12,7 +12,7 @@
       </p>
     </div>
     @if (servicio.items().length) {
-      <a class="seguir" routerLink="/" fragment="menu">← Seguir comprando</a>
+      <a class="seguir" routerLink="/menu">← Seguir comprando</a>
     }
   </div>
   <app-mensaje-error [texto]="error()" />
@@ -26,7 +26,7 @@
       </span>
       <h2>Tu pedido está vacío</h2>
       <p>Elige hamburguesas, combos o bebidas del menú. Lo que agregues se guarda aquí, aunque no hayas iniciado sesión.</p>
-      <a class="boton primario" routerLink="/" fragment="menu">Ver el menú →</a>
+      <a class="boton primario" routerLink="/menu">Ver el menú →</a>
     </div>
   } @else {
     <div class="contenido">

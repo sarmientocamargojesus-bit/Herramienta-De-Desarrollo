@@ -11,8 +11,9 @@
 }
 .section-heading {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
+  gap: 24px;
   margin-bottom: 32px;
 
   h2 {
@@ -38,38 +39,54 @@
   letter-spacing: 0.18em;
   font-weight: 950;
 }
-.spark {
-  font-size: 110px;
-  color: v.$rojo-titulo;
-  line-height: 1;
-}
-.buscador {
-  display: grid;
-  gap: 8px;
-  max-width: 420px;
-  margin-bottom: 18px;
-  font-size: 13px;
+.ver-menu {
+  flex: none;
+  padding: 16px 24px;
+  border-radius: 999px;
+  background: v.$oscuro;
+  color: v.$blanco;
   font-weight: 800;
-  color: #3a352e;
+  text-decoration: none;
 
-  input {
-    padding: 12px 14px;
-    border: 1px solid v.$borde-control;
-    border-radius: 6px;
-    background: v.$blanco;
-    font: inherit;
-    font-weight: 500;
+  &:hover {
+    background: v.$rojo;
   }
 }
-.estado-busqueda {
-  color: v.$texto-gris;
-  padding: 24px 0;
+// Accesos a cada categoría de /menu.
+.atajos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding: 18px;
+  border: 1px dashed v.$borde-campo;
+  border-radius: 14px;
+
+  span {
+    font-weight: 800;
+  }
+  a {
+    padding: 10px 16px;
+    border: 1px solid v.$borde-control;
+    border-radius: 999px;
+    background: v.$blanco;
+    color: v.$texto;
+    font-weight: 800;
+    text-decoration: none;
+
+    &:hover {
+      border-color: v.$oscuro;
+    }
+  }
 }
 @include m.hasta(movil) {
   .menu-section {
     padding: 62px 20px 76px;
   }
-  .spark {
-    display: none;
+  .section-heading {
+    flex-wrap: wrap;
+    gap: 16px;
   }
 }

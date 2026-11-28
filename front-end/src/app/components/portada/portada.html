@@ -12,7 +12,7 @@
       </p>
 
       <div class="hero-acciones">
-        <a class="hero-button" href="#menu">EXPLORAR EL MENÚ <span aria-hidden="true">→</span></a>
+        <a class="hero-button" routerLink="/menu">EXPLORAR EL MENÚ <span aria-hidden="true">→</span></a>
         @if (tieneCombos()) {
           <button type="button" class="hero-secundario" (click)="categoriaElegida.emit('COMBOS')">
             VER COMBOS

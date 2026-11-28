@@ -1,14 +1,13 @@
+import { TitleCasePipe } from '@angular/common';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { catchError, debounceTime, distinctUntilChanged, forkJoin, map, Observable, of, switchMap, tap } from 'rxjs';
+import { Router, RouterLink } from '@angular/router';
+import { forkJoin } from 'rxjs';
 import { PanelCarritoService } from '../../services/panel-carrito.service';
 import { CarritoService } from '../../services/carrito.service';
 import { CatalogoService } from '../../services/catalogo.service';
 import { esReintentable, mensajeError } from '../../shared/errores';
 import { Producto } from '../../models/product';
 import { CatalogoProductos } from '../../components/catalogo-productos/catalogo-productos';
-import { FiltroCategorias } from '../../components/filtro-categorias/filtro-categorias';
 import { IndicadorCarga } from '../../shared/indicador-carga/indicador-carga';
 import { MensajeError } from '../../shared/mensaje-error/mensaje-error';
 import { Portada } from '../../components/portada/portada';
@@ -16,8 +15,9 @@ import { SobreNosotros } from '../../components/sobre-nosotros/sobre-nosotros';
 import { ComoPedir } from '../../components/como-pedir/como-pedir';
 import { Vitrina } from '../../components/vitrina/vitrina';
 
+// Página de inicio. El menú completo, con buscador y filtros, está en /menu; aquí queda un adelanto.
 @Component({
-  imports: [CatalogoProductos, ComoPedir, FiltroCategorias, IndicadorCarga, MensajeError, Portada, ReactiveFormsModule, SobreNosotros, Vitrina],
+  imports: [CatalogoProductos, ComoPedir, IndicadorCarga, MensajeError, Portada, RouterLink, SobreNosotros, TitleCasePipe, Vitrina],
   selector: "app-inicio",
   styleUrl: "./inicio.scss",
   templateUrl: "./inicio.html",
@@ -26,20 +26,12 @@ export class Inicio implements OnInit {
   private readonly api = inject(CatalogoService);
   private readonly carrito = inject(CarritoService);
   private readonly panel = inject(PanelCarritoService);
+  private readonly router = inject(Router);
   readonly productos = signal<Producto[]>([]);
   readonly categorias = signal<{ label: string; value: string }[]>([{ label: 'Todos', value: 'TODAS' }]);
-  readonly seleccion = signal('TODAS');
-  readonly busqueda = new FormControl('', { nonNullable: true });
-  readonly termino = signal('');
-  readonly buscando = signal(false);
-  // null: sin búsqueda activa, se muestra el menú completo.
-  readonly resultados = signal<Producto[] | null>(null);
   // Ids de las categorías activas: un producto de una categoría inactiva no se muestra ni se puede comprar.
   private readonly activas = signal<Set<number>>(new Set());
-  readonly visibles = computed(() => (this.resultados() ?? this.productos())
-    .filter(p => p.categoriaId === undefined || p.categoriaId === null || this.activas().has(p.categoriaId))
-    .filter(p => this.seleccion() === 'TODAS' || p.categoria === this.seleccion()));
-  // Catálogo completo sin los productos de categorías inactivas; lo usan la portada y la vitrina.
+  // Catálogo completo sin los productos de categorías inactivas; lo usan la portada, la vitrina y el adelanto.
   readonly catalogo = computed(() => this.productos()
     .filter(p => p.categoriaId == null || this.activas().has(p.categoriaId)));
   // Producto de la portada: el combo disponible más económico (o, si no hay combos, el primero con stock).
@@ -48,22 +40,16 @@ export class Inicio implements OnInit {
     const combos = disponibles.filter(p => p.categoria === 'COMBOS').sort((a, b) => a.precio - b.precio);
     return combos[0] ?? disponibles[0] ?? null;
   });
+  // Adelanto del menú: el primer producto con stock de cada categoría, hasta cuatro.
+  readonly adelanto = computed(() => this.categorias()
+    .filter(c => c.value !== 'TODAS')
+    .map(c => this.catalogo().find(p => p.categoria === c.value && p.stock > 0))
+    .filter((p): p is Producto => !!p)
+    .slice(0, 4));
   readonly cargando = signal(true);
   readonly error = signal('');
-  // Solo la carga del menú ofrece Reintentar; los errores al agregar o buscar no.
+  // Solo la carga del menú ofrece Reintentar; los errores al agregar no.
   readonly reintentable = signal(false);
-
-  constructor() {
-    // Espera a que se deje de escribir y switchMap cancela la búsqueda anterior si llega un texto nuevo.
-    this.busqueda.valueChanges.pipe(
-      debounceTime(300),
-      map(texto => texto.trim()),
-      distinctUntilChanged(),
-      tap(texto => { this.termino.set(texto); this.buscando.set(!!texto); }),
-      switchMap(texto => texto ? this.buscar(texto) : of(null)),
-      takeUntilDestroyed()
-    ).subscribe(resultados => { this.resultados.set(resultados); this.buscando.set(false); });
-  }
 
   ngOnInit(): void { this.cargar(); }
 
@@ -82,10 +68,9 @@ export class Inicio implements OnInit {
     });
   }
 
-  // Acceso directo de la portada: filtra el menú por la categoría y baja hasta él.
+  // Accesos de la portada y la vitrina: abren /menu con esa categoría elegida.
   irACategoria(categoria: string): void {
-    this.seleccion.set(categoria);
-    document.getElementById('menu')?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+    void this.router.navigate(['/menu'], { queryParams: { categoria: categoria.toLowerCase() } });
   }
 
   agregar(producto: Producto): void {
@@ -97,13 +82,5 @@ export class Inicio implements OnInit {
         error: error => this.error.set(mensajeError(error))
       });
     } catch (error) { this.error.set(mensajeError(error)); }
-  }
-
-  // Un error se muestra sin cortar el flujo: la siguiente búsqueda sigue funcionando.
-  private buscar(texto: string): Observable<Producto[] | null> {
-    return this.api.buscar(texto).pipe(
-      tap(() => this.error.set('')),
-      catchError(error => { this.error.set(mensajeError(error)); this.reintentable.set(false); return of(null); })
-    );
   }
 }

@@ -31,6 +31,7 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/diseno-cliente/diseno-cliente').then(m => m.DisenoCliente),
     children: [
       { path: '', loadComponent: () => import('./pages/inicio/inicio').then(m => m.Inicio) },
+      { path: 'menu', loadComponent: () => import('./pages/menu/menu').then(m => m.Menu) },
       { path: 'productos/:id', loadComponent: () => import('./pages/detalle-producto/detalle-producto').then(m => m.DetalleProducto) },
       { path: 'iniciar-sesion', loadComponent: () => import('./pages/inicio-sesion/inicio-sesion').then(m => m.InicioSesion) },
       { path: 'registro', loadComponent: () => import('./pages/registro/registro').then(m => m.Registro) },

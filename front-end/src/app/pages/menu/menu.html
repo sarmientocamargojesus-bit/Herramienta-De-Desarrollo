@@ -1,0 +1,67 @@
+<section class="menu">
+  <nav class="ruta" aria-label="Ruta"><a routerLink="/">Inicio</a> / Menú</nav>
+  <div class="cabeza">
+    <p class="eyebrow">NUESTRA CARTA</p>
+    <h1>TODO EL <em>MENÚ.</em></h1>
+    <p class="bajada">
+      @if (!cargando()) { {{ categorias()[0].cantidad }} productos preparados al momento. }
+      Filtra por categoría o busca tu favorito.
+    </p>
+  </div>
+  <app-mensaje-error [texto]="error()" [reintentable]="reintentable()" (reintentar)="cargar()" />
+
+  @if (cargando()) {
+    <app-indicador-carga />
+  } @else {
+    <div class="contenido">
+      <aside class="categorias" aria-label="Categorías">
+        <p class="titulo-lista">Categorías</p>
+        @for (c of categorias(); track c.valor) {
+          <button type="button" [class.activa]="seleccion() === c.valor" [attr.aria-pressed]="seleccion() === c.valor" (click)="elegir(c.valor)">
+            {{ c.nombre }}<span>{{ c.cantidad }}</span>
+          </button>
+        }
+      </aside>
+
+      <div class="resultados">
+        <div class="barra">
+          <label class="buscador"
+            ><span class="oculto">Buscar en el menú</span
+            ><input type="search" [formControl]="busqueda" placeholder="Buscar: hamburguesa, papas…"
+          /></label>
+          <label class="orden"
+            >Ordenar
+            <select [value]="orden()" (change)="cambiarOrden($any($event.target).value)">
+              <option value="recomendados">Recomendados</option>
+              <option value="menor">Precio: menor a mayor</option>
+              <option value="mayor">Precio: mayor a menor</option>
+              <option value="nombre">Nombre (A–Z)</option>
+            </select>
+          </label>
+          <span class="total" role="status">{{ visibles().length }} {{ visibles().length === 1 ? 'producto' : 'productos' }}</span>
+        </div>
+
+        @if (buscando()) {
+          <p class="estado" role="status">Buscando…</p>
+        } @else if (!visibles().length) {
+          <p class="estado" role="status">
+            @if (termino()) {
+              No encontramos productos con «{{ termino() }}» en esta categoría.
+            } @else {
+              No hay productos en esta categoría por ahora.
+            }
+          </p>
+        } @else {
+          @for (g of grupos(); track g.titulo) {
+            <section class="grupo" [attr.aria-label]="g.titulo || null">
+              @if (g.titulo) {
+                <h2>{{ g.titulo }} <span>{{ g.productos.length }} {{ g.productos.length === 1 ? 'producto' : 'productos' }}</span></h2>
+              }
+              <app-catalogo-productos [products]="g.productos" (agregar)="agregar($event)" />
+            </section>
+          }
+        }
+      </div>
+    </div>
+  }
+</section>

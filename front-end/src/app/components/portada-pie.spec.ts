@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { Inicio } from '../pages/inicio/inicio';
 import { PiePagina } from './pie-pagina/pie-pagina';
 import { Portada } from './portada/portada';
@@ -109,8 +109,10 @@ describe('Portada y pie de página', () => {
     // El de S/ 29.90 está agotado: se destaca el siguiente más económico con stock.
     expect(inicio.destacado()?.nombre).toBe('Combo Clásico');
 
+    // Elegir una categoría abre /menu con esa categoría.
+    const navegar = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     inicio.irACategoria('BEBIDAS');
-    expect(inicio.visibles().map(p => p.nombre)).toEqual(['Cola']);
+    expect(navegar).toHaveBeenCalledWith(['/menu'], { queryParams: { categoria: 'bebidas' } });
   });
 
   const enlacesCuenta = () => {

@@ -1,4 +1,5 @@
 @use 'variables' as v;
+@use 'mixins' as m;
 
 $texto-tarjeta: #6f6a62;
 $zoom-imagen: scale(1.05);
@@ -118,4 +119,43 @@ app-imagen-producto {
 }
 .card:hover app-imagen-producto {
   transform: $zoom-imagen;
+}
+
+// En el celular la tarjeta es horizontal y compacta: foto a la izquierda, datos a la derecha.
+@include m.hasta(chico) {
+  .card {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+  }
+  .image-wrap {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 120px;
+  }
+  .category {
+    display: none;
+  }
+  .details {
+    padding: 12px;
+
+    p {
+      min-height: 0;
+      margin: 6px 0 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  }
+  .top {
+    gap: 4px;
+
+    h3 {
+      font-size: 17px;
+    }
+  }
+  .availability {
+    align-items: center;
+    padding-top: 10px;
+  }
 }

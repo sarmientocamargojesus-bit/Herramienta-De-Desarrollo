@@ -1,11 +1,11 @@
 import { Component, inject } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { CarritoService } from '../../services/carrito.service';
 import { SesionService } from '../../services/sesion.service';
 
 @Component({
   selector: 'app-encabezado',
-  imports: [RouterLink],
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './encabezado.html',
   styleUrl: './encabezado.scss'
 })

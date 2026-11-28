@@ -16,33 +16,22 @@
     <div class="section-heading">
       <div>
         <p class="eyebrow">EL MENÚ</p>
-        <h2 id="menu-title">TODO EL <em>MENÚ.</em></h2>
-        <p>Hamburguesas, combos, piqueos y bebidas preparados al momento.</p>
+        <h2 id="menu-title">UN ADELANTO DEL <em>MENÚ.</em></h2>
+        <p>Una probada de cada categoría. El menú completo, con buscador y filtros, está en su propia página.</p>
       </div>
-      <span class="spark" aria-hidden="true">✳</span>
+      <a class="ver-menu" routerLink="/menu">Ver todo el menú ({{ catalogo().length }}) →</a>
     </div>
     <app-mensaje-error [texto]="error()" [reintentable]="reintentable()" (reintentar)="cargar()" />
     @if (cargando()) {
       <app-indicador-carga />
     } @else {
-      <label class="buscador"
-        ><span>Buscar en el menú</span
-        ><input type="search" [formControl]="busqueda" placeholder="Ej.: hamburguesa, papas…"
-      /></label>
-      <app-filtro-categorias
-        [categories]="categorias()"
-        [selected]="seleccion()"
-        (categorySelected)="seleccion.set($event)"
-      />
-      @if (buscando()) {
-        <p class="estado-busqueda" role="status">Buscando…</p>
-      } @else if (termino() && !visibles().length) {
-        <p class="estado-busqueda" role="status">
-          No encontramos productos con «{{ termino() }}» en esta categoría.
-        </p>
-      } @else {
-        <app-catalogo-productos [products]="visibles()" (agregar)="agregar($event)" />
-      }
+      <app-catalogo-productos [products]="adelanto()" (agregar)="agregar($event)" />
+      <nav class="atajos" aria-label="Ir a una categoría del menú">
+        <span>Ir directo a:</span>
+        @for (c of categorias().slice(1); track c.value) {
+          <a routerLink="/menu" [queryParams]="{ categoria: c.value.toLowerCase() }">{{ c.label | titlecase }}</a>
+        }
+      </nav>
     }
   </div>
 </section>
