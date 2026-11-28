@@ -1,6 +1,17 @@
 @use 'variables' as v;
 @use 'mixins' as m;
 
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0 16px;
+
+  app-etiqueta-estado {
+    margin-bottom: 28px;
+  }
+}
 .avance {
   display: flex;
   flex-wrap: wrap;
@@ -12,15 +23,87 @@
     color: v.$texto-suave;
   }
 }
-.datos {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 16px;
-  margin-bottom: 16px;
+.progreso {
+  margin-bottom: 18px;
+  border-radius: 16px;
+}
+.contenido {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: flex-start;
 
-  h2 {
-    margin: 0 0 10px;
-    font-size: 16px;
+  .panel {
+    border-radius: 16px;
+  }
+}
+.productos {
+  flex: 999 1 480px;
+  min-width: 0;
+
+  ul {
+    @include m.lista-limpia;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid v.$linea;
+  }
+}
+h2 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+.foto {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: v.$linea-suave;
+}
+.linea {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+small {
+  color: v.$texto-suave;
+  font-size: 13px;
+}
+.totales {
+  display: grid;
+  gap: 6px;
+  padding-top: 14px;
+
+  p {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    color: v.$texto-oscuro;
+  }
+  .total {
+    align-items: baseline;
+    color: v.$texto;
+    font-weight: 800;
+
+    strong {
+      font-size: 24px;
+      letter-spacing: -0.03em;
+    }
+  }
+}
+.lateral {
+  flex: 1 1 280px;
+  min-width: 0;
+  display: grid;
+  gap: 14px;
+
+  .panel {
+    margin: 0;
   }
 }
 dl {
@@ -35,14 +118,18 @@ dd {
   margin: 0;
   overflow-wrap: anywhere;
 }
-.totales {
-  display: grid;
-  justify-items: end;
-  gap: 4px;
-  margin-top: 12px;
-
-  p {
-    margin: 0;
-    color: v.$texto-suave;
-  }
+.pago {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+}
+.repetir {
+  width: 100%;
+  padding: 15px;
+  border-radius: 999px;
+}
+.nota {
+  text-align: center;
 }

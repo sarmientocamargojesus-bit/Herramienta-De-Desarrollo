@@ -123,6 +123,13 @@ describe('Mejoras de la tienda', () => {
     ]);
     expect(fixture.componentInstance.ordenados().map(p => p.id)).toEqual([2, 1]);
     fixture.detectChanges();
-    expect((fixture.nativeElement as HTMLElement).querySelectorAll('.etiqueta').length).toBe(2);
+    // Se abre "En curso" con el pedido confirmado; el cancelado está en el historial.
+    const html = fixture.nativeElement as HTMLElement;
+    expect(html.querySelectorAll('.etiqueta').length).toBe(1);
+    expect(html.querySelector('.activo h2')?.textContent).toContain('Pedido #1');
+    fixture.componentInstance.elegir('historial');
+    fixture.detectChanges();
+    expect(html.querySelector('.historial')?.textContent).toContain('Pedido #2');
+    expect(html.querySelector('.historial')?.textContent).toContain('Cancelado');
   });
 });

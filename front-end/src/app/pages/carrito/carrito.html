@@ -1,85 +1,109 @@
 <section class="pagina">
-  <h1>Tu carrito</h1>
-  <p class="subtitulo">Revisa tus productos y cantidades antes de confirmar el pedido.</p>
+  <app-pasos-compra [paso]="1" />
+  <div class="cabecera">
+    <div>
+      <h1>Tu pedido</h1>
+      <p class="subtitulo">
+        @if (servicio.items().length) {
+          {{ unidades() }} {{ unidades() === 1 ? 'producto' : 'productos' }} · revisa las cantidades antes de pagar.
+        } @else {
+          Revisa tus productos y cantidades antes de confirmar el pedido.
+        }
+      </p>
+    </div>
+    @if (servicio.items().length) {
+      <a class="seguir" routerLink="/" fragment="menu">← Seguir comprando</a>
+    }
+  </div>
   <app-mensaje-error [texto]="error()" />
+
   @if (cargando()) {
-    <p>Cargando carrito…</p>
+    <app-indicador-carga />
   } @else if (!servicio.items().length) {
     <div class="vacio panel">
-      <p>Tu carrito está vacío.</p>
-      <a class="boton primario" routerLink="/" fragment="menu">Ver el menú</a>
+      <span class="icono" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z" /><path d="M9 7a3 3 0 0 1 6 0" /></svg>
+      </span>
+      <h2>Tu pedido está vacío</h2>
+      <p>Elige hamburguesas, combos o bebidas del menú. Lo que agregues se guarda aquí, aunque no hayas iniciado sesión.</p>
+      <a class="boton primario" routerLink="/" fragment="menu">Ver el menú →</a>
     </div>
   } @else {
-    <div class="panel tabla-contenedor">
-      <table class="tabla responsiva">
-        <thead>
-          <tr>
-            <th>Producto</th>
-            <th>Precio</th>
-            <th>Cantidad</th>
-            <th>Subtotal</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (item of servicio.items(); track item.productoId) {
-            <tr>
-              <td data-label="Producto">
-                <span>
-                  <a class="nombre" [routerLink]="['/productos', item.productoId]">{{
-                    item.nombre
-                  }}</a>
-                  <small>Agregado: {{ item.fechaAgregado | date: 'dd/MM/yyyy HH:mm' }}</small>
-                  @if (item.cantidad > item.stock) {
-                    <small class="falta" role="status">{{
-                      item.stock > 0
-                        ? 'Solo quedan ' + item.stock + '. Baja la cantidad para continuar.'
-                        : 'Se agotó. Quítalo para continuar.'
-                    }}</small>
-                  }
-                </span>
-              </td>
-              <td data-label="Precio">S/ {{ item.precio | number: '1.2-2' }}</td>
-              <td data-label="Cantidad">
+    <div class="contenido">
+      <div class="columna">
+        <ul class="lineas" aria-label="Productos de tu pedido">
+          @for (l of lineas(); track l.item.productoId) {
+            <li class="linea" [class.con-falta]="l.item.cantidad > l.item.stock">
+              <a class="foto" [routerLink]="['/productos', l.item.productoId]" tabindex="-1" aria-hidden="true">
+                <app-imagen-producto [producto]="l.producto" />
+              </a>
+              <div class="info">
+                @if (l.producto.categoria) {
+                  <span class="categoria">{{ l.producto.categoria }}</span>
+                }
+                <a class="nombre" [routerLink]="['/productos', l.item.productoId]">{{ l.item.nombre }}</a>
+                <small>S/ {{ l.item.precio | number: '1.2-2' }} c/u · agregado el {{ l.item.fechaAgregado | date: 'dd/MM HH:mm' }}</small>
+                @if (l.item.cantidad > l.item.stock) {
+                  <small class="falta" role="status">{{
+                    l.item.stock > 0
+                      ? 'Solo quedan ' + l.item.stock + '. Baja la cantidad para continuar.'
+                      : 'Se agotó. Quítalo para continuar.'
+                  }}</small>
+                }
+              </div>
+              <div class="acciones-linea">
                 <app-selector-cantidad
-                  [valor]="item.cantidad"
-                  [maximo]="maximo(item)"
-                  [etiqueta]="'Cantidad de ' + item.nombre"
-                  (valorCambio)="cambiar(item, $event)"
+                  [valor]="l.item.cantidad"
+                  [maximo]="maximo(l.item)"
+                  [grande]="true"
+                  [etiqueta]="'Cantidad de ' + l.item.nombre"
+                  (valorCambio)="cambiar(l.item, $event)"
                 />
-              </td>
-              <td data-label="Subtotal">S/ {{ item.precio * item.cantidad | number: '1.2-2' }}</td>
-              <td data-label="">
-                <button type="button" class="quitar" (click)="quitar(item.productoId)">
-                  Quitar
+                <strong class="subtotal">S/ {{ l.item.precio * l.item.cantidad | number: '1.2-2' }}</strong>
+                <button type="button" class="quitar" (click)="quitar(l.item.productoId)" [attr.aria-label]="'Quitar ' + l.item.nombre + ' del pedido'">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg>
                 </button>
-              </td>
-            </tr>
+              </div>
+            </li>
           }
-        </tbody>
-      </table>
-    </div>
-    <div class="resumen panel">
-      <p class="unidades">{{ unidades() }} {{ unidades() === 1 ? 'producto' : 'productos' }}</p>
-      <strong>Subtotal: S/ {{ total() | number: '1.2-2' }}</strong>
-      <p>El total final se confirma al finalizar tu pedido.</p>
-      @if (sinStock().length) {
-        <p class="falta">Ajusta los productos marcados: hoy no hay stock para esa cantidad.</p>
-      } @else if (sesion.rol() === 'CLIENTE') {
-        <a class="boton primario" routerLink="/checkout">Continuar al pago</a>
-      } @else {
-        <p>
-          Tu carrito queda guardado en este navegador. Inicia sesión o crea una cuenta para
-          confirmar el pedido.
-        </p>
-        <a
-          class="boton primario"
-          routerLink="/iniciar-sesion"
-          [queryParams]="{ volver: '/carrito' }"
-          >Iniciar sesión</a
-        >
-      }
-      <a class="seguir" routerLink="/" fragment="menu">← Seguir comprando</a>
+        </ul>
+
+        @if (sugerencias().length) {
+          <section class="sugerencias" aria-labelledby="titulo-sugerencias">
+            <h2 id="titulo-sugerencias">¿Algo para acompañar?</h2>
+            <ul>
+              @for (p of sugerencias(); track p.id) {
+                <li>
+                  <span class="mini"><app-imagen-producto [producto]="p" /></span>
+                  <span class="mini-info"><strong>{{ p.nombre }}</strong><span>S/ {{ p.precio | number: '1.2-2' }}</span></span>
+                  <button type="button" (click)="agregarSugerencia(p)" [attr.aria-label]="'Agregar ' + p.nombre">+</button>
+                </li>
+              }
+            </ul>
+          </section>
+        }
+      </div>
+
+      <aside class="resumen panel" aria-labelledby="titulo-resumen">
+        <h2 id="titulo-resumen">Resumen</h2>
+        <p class="fila"><span>Productos ({{ unidades() }})</span><span>S/ {{ total() | number: '1.2-2' }}</span></p>
+        <p class="fila"><span>Entrega</span><span class="gratis">Sin costo</span></p>
+        <p class="fila total"><span>Total</span><strong>S/ {{ total() | number: '1.2-2' }}</strong></p>
+        @if (sinStock().length) {
+          <p class="falta aviso" role="status">Ajusta los productos marcados: hoy no hay stock para esa cantidad.</p>
+        } @else if (sesion.rol() === 'CLIENTE') {
+          <a class="boton primario" routerLink="/checkout">Continuar al pago →</a>
+        } @else {
+          <a class="boton primario" routerLink="/iniciar-sesion" [queryParams]="{ volver: '/carrito' }">Iniciar sesión para pagar</a>
+          <a class="boton secundario" routerLink="/registro">Crear una cuenta</a>
+          <p class="nota">Tu pedido queda guardado en este navegador y te espera al entrar.</p>
+        }
+        <ul class="garantias">
+          <li>El stock se confirma al pagar</li>
+          <li>Pago simulado con Yape o tarjeta, sin cobros reales</li>
+          <li>Recojo en tienda o delivery</li>
+        </ul>
+      </aside>
     </div>
   }
 </section>

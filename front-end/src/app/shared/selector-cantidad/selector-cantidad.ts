@@ -13,6 +13,7 @@ export class SelectorCantidad {
   readonly maximo = input(100);
   readonly etiqueta = input('Cantidad');
   readonly deshabilitado = input(false);
+  readonly grande = input(false);
   readonly valorCambio = output<number>();
 
   cambiar(diferencia: number): void {

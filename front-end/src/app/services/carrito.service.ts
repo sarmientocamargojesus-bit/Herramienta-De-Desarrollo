@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { effect, inject, Injectable, signal } from '@angular/core';
-import { catchError, from, lastValueFrom, map, Observable, of, switchMap, tap } from 'rxjs';
-import { CarritoItem, Producto } from '../models/product';
+import { catchError, concat, defer, from, lastValueFrom, map, Observable, of, switchMap, tap, toArray } from 'rxjs';
+import { CarritoItem, DetallePedido, Producto } from '../models/product';
 import { API_URL } from './api.config';
 import { SesionService } from './sesion.service';
 
@@ -109,6 +109,21 @@ export class CarritoService {
     const nuevos = leerInvitado().filter(item => item.productoId !== productoId);
     this.guardarInvitado(nuevos);
     return of(nuevos);
+  }
+
+  // "Volver a pedir": agrega las líneas de un pedido anterior con el stock de hoy. Si un producto ya no
+  // alcanza se agrega lo que queda; si se agotó o no se pudo agregar, su nombre vuelve en noAgregados.
+  repetirPedido(lineas: DetallePedido[]): Observable<{ agregados: number; noAgregados: string[] }> {
+    const resultado = { agregados: 0, noAgregados: [] as string[] };
+    const pasos = lineas.map(linea => {
+      const cantidad = Math.min(linea.cantidad, linea.producto.stock);
+      if (cantidad < 1) { resultado.noAgregados.push(linea.producto.nombre); return of(null); }
+      return defer(() => this.agregar(linea.producto, cantidad)).pipe(
+        tap(() => resultado.agregados += cantidad),
+        catchError(() => { resultado.noAgregados.push(linea.producto.nombre); return of(null); })
+      );
+    });
+    return concat(...pasos).pipe(toArray(), map(() => resultado));
   }
 
   importarInvitado(): Observable<CarritoItem[]> {

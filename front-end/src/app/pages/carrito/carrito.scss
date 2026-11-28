@@ -1,64 +1,285 @@
 @use 'variables' as v;
 @use 'mixins' as m;
 
-$texto-nota: #746c63;
+$suave: #f8f4ee;
 
-.nombre {
-  color: inherit;
-  font-weight: 800;
-  text-decoration: none;
-}
-small {
-  display: block;
-  color: $texto-nota;
-  margin-top: 5px;
-}
-.quitar {
-  border: 0;
-  background: none;
-  color: #a52619;
-  cursor: pointer;
-  font-weight: 800;
-}
-.resumen {
-  margin-top: 20px;
-  max-width: 420px;
-  margin-left: auto;
-  display: grid;
-  gap: 10px;
-
-  p {
-    margin: 0;
-    color: $texto-nota;
-  }
-}
-.unidades {
-  font-size: 13px;
-  font-weight: 800;
-  @include m.mayusculas;
-}
-.resumen strong {
-  font-size: 22px;
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0 16px;
 }
 .seguir {
-  justify-self: center;
-  @include m.enlace-acento(v.$rojo-enlace, 750);
+  margin-bottom: 28px;
+  @include m.enlace-acento(v.$rojo-enlace, 800);
 }
-.vacio {
-  &.panel {
-    display: grid;
-    justify-items: start;
-    gap: 12px;
+.contenido {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+}
+.columna {
+  flex: 999 1 540px;
+  min-width: 0;
+  display: grid;
+  gap: 24px;
+}
+.lineas,
+.sugerencias ul {
+  @include m.lista-limpia;
+  display: grid;
+  gap: 12px;
+}
+.linea {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  background: v.$blanco;
+  border: 1px solid v.$borde;
+  border-radius: 12px;
+
+  &.con-falta {
+    border-color: #f1d58a;
   }
+}
+.foto {
+  flex: none;
+  width: 96px;
+  height: 96px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: v.$linea-suave;
+}
+.info {
+  flex: 1 1 180px;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+.categoria {
+  font-size: 11px;
+  font-weight: 800;
+  color: v.$rojo-acento;
+  @include m.mayusculas(0.1em);
+}
+.nombre {
+  color: inherit;
+  font-size: 17px;
+  font-weight: 800;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+small {
+  color: v.$texto-suave;
+  font-size: 13px;
+}
+// Aviso de un producto cuya cantidad supera el stock actual.
+.falta {
+  color: #7a4b00;
+  font-weight: 700;
+}
+small.falta {
+  justify-self: start;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: v.$alerta-fondo;
+  border: 1px solid #f1d58a;
+}
+.acciones-linea {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+}
+.subtotal {
+  min-width: 84px;
+  text-align: right;
+  font-size: 18px;
+}
+.quitar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: $suave;
+  cursor: pointer;
+
+  &:hover {
+    background: #fbe4df;
+  }
+}
+svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: v.$rojo-peligro;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sugerencias {
+  h2 {
+    margin: 0 0 12px;
+    font-size: 18px;
+  }
+  ul {
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    background: v.$blanco;
+    border: 1px solid v.$linea;
+    border-radius: 12px;
+  }
+  button {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: v.$oscuro;
+    color: v.$blanco;
+    font-size: 22px;
+    cursor: pointer;
+  }
+}
+.mini {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.mini-info {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  font-size: 14px;
+
+  span {
+    color: v.$rojo-precio;
+    font-weight: 800;
+  }
+}
+.resumen {
+  flex: 1 1 300px;
+  position: sticky;
+  top: 20px;
+  display: grid;
+  gap: 12px;
+
+  h2 {
+    margin: 0;
+    font-size: 20px;
+  }
+  .boton {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px;
+    border-radius: 999px;
+    font-size: 15px;
+  }
+}
+.fila {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  color: v.$texto-oscuro;
+
+  &.total {
+    align-items: baseline;
+    padding-top: 12px;
+    border-top: 1px solid v.$linea;
+    color: v.$texto;
+    font-weight: 800;
+
+    strong {
+      font-size: 28px;
+      letter-spacing: -0.03em;
+    }
+  }
+}
+.gratis {
+  color: v.$exito-texto;
+  font-weight: 800;
+}
+.aviso {
+  margin: 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: v.$alerta-fondo;
+}
+.nota {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: v.$texto-suave;
+}
+.garantias {
+  @include m.lista-limpia;
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid v.$linea;
+  font-size: 13px;
+  color: v.$texto-oscuro;
+
+  li::before {
+    content: '✓';
+    margin-right: 8px;
+    color: v.$exito;
+    font-weight: 900;
+  }
+}
+.vacio.panel {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 56px 24px;
+  text-align: center;
+
+  h2,
   p {
     margin: 0;
   }
+  h2 {
+    color: v.$texto;
+  }
+  p {
+    max-width: 380px;
+    color: v.$texto-suave;
+  }
+  .icono {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #fbe4df;
+
+    svg {
+      width: 34px;
+      height: 34px;
+      stroke: v.$rojo;
+    }
+  }
 }
 
-// Aviso de un producto cuya cantidad supera el stock actual.
-.falta {
-  display: block;
-  margin-top: 4px;
-  color: v.$texto-ayuda;
-  font-weight: 700;
+@include m.hasta(compacto) {
+  .acciones-linea {
+    width: 100%;
+    justify-content: space-between;
+  }
 }

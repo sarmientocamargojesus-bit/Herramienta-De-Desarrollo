@@ -1,0 +1,159 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0 16px;
+}
+.pestanas {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 28px;
+  background: v.$blanco;
+  border: 1px solid v.$borde-control;
+  border-radius: 999px;
+
+  button {
+    min-height: 44px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: v.$texto-oscuro;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+
+    &[aria-selected='true'] {
+      background: v.$oscuro;
+      color: v.$blanco;
+    }
+  }
+}
+.activo {
+  display: grid;
+  gap: 24px;
+  margin-bottom: 18px;
+  border-radius: 16px;
+
+  h2 {
+    margin: 4px 0;
+    font-size: 26px;
+    letter-spacing: -0.02em;
+  }
+}
+.activo-cabeza,
+.activo-pie {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px 16px;
+}
+.activo-pie {
+  align-items: center;
+  padding-top: 18px;
+  border-top: 1px solid v.$linea;
+
+  .boton {
+    border-radius: 999px;
+  }
+}
+.eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  color: v.$rojo-acento;
+  @include m.mayusculas(0.1em);
+}
+.meta {
+  margin: 0;
+  color: v.$texto-suave;
+  font-size: 14px;
+}
+.productos {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  font-size: 14px;
+  color: v.$texto-oscuro;
+}
+.fotos {
+  display: flex;
+  flex: none;
+}
+.foto {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 3px solid v.$blanco;
+  overflow: hidden;
+  background: v.$linea-suave;
+
+  & + & {
+    margin-left: -14px;
+  }
+}
+.historial {
+  @include m.lista-limpia;
+  padding: 4px 20px;
+  border-radius: 16px;
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    padding: 16px 0;
+
+    & + li {
+      border-top: 1px solid v.$linea;
+    }
+  }
+}
+.datos {
+  flex: 1 1 220px;
+  display: grid;
+  gap: 3px;
+
+  span {
+    font-size: 13px;
+    color: v.$texto-suave;
+  }
+}
+.total {
+  min-width: 84px;
+  text-align: right;
+}
+.botones {
+  display: flex;
+  gap: 8px;
+
+  .boton {
+    border-radius: 999px;
+  }
+}
+.vacio-grande {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 48px 24px;
+  text-align: center;
+
+  h2,
+  p {
+    margin: 0;
+  }
+  p {
+    color: v.$texto-suave;
+  }
+}
+.nota {
+  margin: 18px 0 0;
+  font-size: 13px;
+  color: v.$texto-suave;
+}

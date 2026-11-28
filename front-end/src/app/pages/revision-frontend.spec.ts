@@ -72,8 +72,8 @@ describe('Revisión del frontend', () => {
     ]));
     const fixture = TestBed.createComponent(Carrito);
     fixture.detectChanges();
-    // El menú actual dice que solo queda 1.
-    TestBed.inject(HttpTestingController).expectOne('/api/productos').flush([{ ...burger, stock: 1 }]);
+    // El menú actual dice que solo queda 1 (lo piden el carrito del navegador y la página, para fotos y sugerencias).
+    TestBed.inject(HttpTestingController).match('/api/productos').forEach(r => r.flush([{ ...burger, stock: 1 }]));
     fixture.detectChanges();
     const html = fixture.nativeElement as HTMLElement;
     expect(html.textContent).toContain('Solo quedan 1. Baja la cantidad para continuar.');

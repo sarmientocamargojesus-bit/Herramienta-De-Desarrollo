@@ -1,24 +1,91 @@
 <section class="pagina">
-  <h1>Mis pedidos</h1>
-  <p class="subtitulo">Tus pedidos y su estado, del más reciente al más antiguo.</p>
+  <div class="cabecera">
+    <div>
+      <h1>Mis pedidos</h1>
+      <p class="subtitulo">Sigue tus pedidos en curso y vuelve a pedir tus favoritos.</p>
+    </div>
+    @if (!cargando() && pedidos().length) {
+      <div class="pestanas" role="tablist" aria-label="Pedidos">
+        <button type="button" role="tab" [attr.aria-selected]="pestana() === 'curso'" (click)="elegir('curso')">
+          En curso ({{ enCurso().length }})
+        </button>
+        <button type="button" role="tab" [attr.aria-selected]="pestana() === 'historial'" (click)="elegir('historial')">
+          Historial ({{ historial().length }})
+        </button>
+      </div>
+    }
+  </div>
   <app-mensaje-error [texto]="error()" [reintentable]="reintentable()" (reintentar)="cargar()" />
+
   @if (cargando()) {
     <app-indicador-carga />
   } @else if (!pedidos().length) {
-    <p class="vacio">
-      Aún no tienes pedidos. <a routerLink="/" fragment="menu">Ver el menú</a>
-    </p>
-  } @else {
-    <div class="tarjetas">
-      @for (p of ordenados(); track p.id) {
-        <article class="tarjeta-resumen">
-          <strong>Pedido #{{ p.id }}</strong>
-          <p>{{ p.fecha | date: 'dd/MM/yyyy HH:mm' }}</p>
-          <p><app-etiqueta-estado [valor]="p.estado" /></p>
-          <p>Total: S/ {{ p.total | number: '1.2-2' }}</p>
-          <a [routerLink]="['/mis-pedidos', p.id]">Ver detalle →</a>
-        </article>
-      }
+    <div class="panel vacio-grande">
+      <h2>Aún no tienes pedidos</h2>
+      <p>Cuando confirmes tu primer pedido, aquí verás su estado paso a paso.</p>
+      <a class="boton primario" routerLink="/" fragment="menu">Ver el menú →</a>
     </div>
+  } @else if (pestana() === 'curso') {
+    @for (p of enCurso(); track p.id) {
+      <article class="activo panel">
+        <div class="activo-cabeza">
+          <div>
+            <span class="eyebrow">En curso</span>
+            <h2>Pedido #{{ p.id }}</h2>
+            <p class="meta">{{ p.fecha | date: 'dd/MM/yyyy HH:mm' }} · {{ entrega(p) }} · S/ {{ p.total | number: '1.2-2' }}</p>
+          </div>
+          <app-etiqueta-estado [valor]="p.estado" />
+        </div>
+        <app-seguimiento-pedido [estado]="p.estado" [tipoEntrega]="p.tipoEntrega" />
+        <div class="activo-pie">
+          @if (productos()[p.id]?.length) {
+            <div class="productos">
+              <span class="fotos" aria-hidden="true">
+                @for (l of productos()[p.id].slice(0, 3); track l.id) {
+                  <span class="foto"><app-imagen-producto [producto]="l.producto" /></span>
+                }
+              </span>
+              <span>{{ resumen(p.id) }}</span>
+            </div>
+          }
+          <a class="boton" [routerLink]="['/mis-pedidos', p.id]">Ver detalle →</a>
+        </div>
+      </article>
+    } @empty {
+      <div class="panel vacio-grande">
+        <h2>No tienes pedidos en curso</h2>
+        <p>Tus pedidos entregados y cancelados están en el historial.</p>
+        <button type="button" class="boton secundario" (click)="elegir('historial')">Ver historial</button>
+      </div>
+    }
+  } @else {
+    @if (historial().length) {
+      <ul class="historial panel" aria-label="Historial de pedidos">
+        @for (p of historial(); track p.id) {
+          <li>
+            <div class="datos">
+              <strong>Pedido #{{ p.id }}</strong>
+              <span>{{ p.fecha | date: 'dd/MM/yyyy HH:mm' }} · {{ entrega(p) }}</span>
+            </div>
+            <app-etiqueta-estado [valor]="p.estado" />
+            <strong class="total">S/ {{ p.total | number: '1.2-2' }}</strong>
+            <div class="botones">
+              <a class="boton secundario pequeno" [routerLink]="['/mis-pedidos', p.id]">Detalle</a>
+              @if (p.estado === 'ENTREGADO') {
+                <button type="button" class="boton primario pequeno" [disabled]="repitiendo() !== null" (click)="volverAPedir(p)">
+                  {{ repitiendo() === p.id ? 'Agregando…' : 'Volver a pedir' }}
+                </button>
+              }
+            </div>
+          </li>
+        }
+      </ul>
+    } @else {
+      <div class="panel vacio-grande">
+        <h2>Todavía no hay pedidos en el historial</h2>
+        <p>Aquí aparecerán tus pedidos entregados y cancelados.</p>
+      </div>
+    }
   }
+  <p class="nota">Los pagos son simulados: no se realizó ningún cobro real.</p>
 </section>

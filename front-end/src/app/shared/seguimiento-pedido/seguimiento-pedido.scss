@@ -1,0 +1,116 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+:host {
+  display: block;
+}
+.seguimiento {
+  @include m.lista-limpia;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+li {
+  display: grid;
+  gap: 10px;
+
+  // Tramo de la línea hasta el paso siguiente (el último no lleva).
+  &:not(:last-child)::after {
+    content: '';
+    grid-row: 1;
+    grid-column: 1;
+    align-self: center;
+    height: 4px;
+    margin-left: 42px;
+    border-radius: 2px;
+    background: v.$linea;
+  }
+}
+.marca {
+  grid-row: 1;
+  grid-column: 1;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid v.$borde-campo;
+  box-sizing: border-box;
+  background: v.$blanco;
+  color: v.$texto-suave;
+  font-weight: 900;
+  font-size: 14px;
+}
+.texto {
+  display: grid;
+  gap: 2px;
+  font-weight: 800;
+  font-size: 14px;
+  color: v.$texto-suave;
+
+  small {
+    font-weight: 400;
+    font-size: 12px;
+  }
+}
+.hecho {
+  .marca {
+    background: v.$exito;
+    border-color: v.$exito;
+    color: v.$blanco;
+  }
+  &::after {
+    background: v.$exito !important;
+  }
+  .texto {
+    color: v.$texto;
+  }
+}
+.actual {
+  .marca {
+    background: v.$rojo;
+    border-color: v.$rojo;
+    color: v.$blanco;
+    box-shadow: 0 0 0 5px rgb(215 53 32 / 15%);
+  }
+  .texto {
+    color: v.$texto;
+  }
+}
+.compacto .texto small {
+  display: none;
+}
+.aviso {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: v.$radio-panel;
+  font-weight: 700;
+
+  &.cancelado {
+    background: #fbe4df;
+    color: v.$rojo-peligro;
+  }
+  &.pendiente {
+    background: v.$alerta-fondo;
+    color: #7a4b00;
+  }
+}
+
+// En el celular los pasos se apilan en vertical.
+@include m.hasta(chico) {
+  .seguimiento {
+    grid-template-columns: 1fr;
+  }
+  li {
+    grid-template-columns: 34px 1fr;
+    align-items: center;
+
+    &::after {
+      display: none;
+    }
+  }
+  .texto {
+    grid-row: 1;
+    grid-column: 2;
+  }
+}

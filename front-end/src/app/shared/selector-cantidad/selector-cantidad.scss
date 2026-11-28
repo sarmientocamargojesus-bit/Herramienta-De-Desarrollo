@@ -29,3 +29,19 @@ span {
   text-align: center;
   font-weight: 800;
 }
+
+// Variante grande y redondeada (carrito): botones de 44 px, cómodos de tocar en el celular.
+.grande {
+  border-radius: 999px;
+  background: v.$crema;
+
+  button {
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    font-size: 20px;
+  }
+  span {
+    min-width: 30px;
+  }
+}
