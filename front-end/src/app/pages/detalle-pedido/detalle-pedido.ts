@@ -63,7 +63,7 @@ export class DetallePedido implements OnInit {
     this.avanzando.set(true); this.error.set('');
     this.servicio.cambiarEstado(p.id, paso.estado).subscribe({
       next: actualizado => { this.pedido.set(actualizado); this.avanzando.set(false); this.avisos.exito(`Pedido #${p.id}: ${nombreEstado(actualizado.estado)}.`); },
-      error: e => { this.error.set(mensajeError(e)); this.avanzando.set(false); },
+      error: e => { this.error.set(mensajeError(e)); this.avisos.error(mensajeError(e)); this.avanzando.set(false); },
     });
   }
 

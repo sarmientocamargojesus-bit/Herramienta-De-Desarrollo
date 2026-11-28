@@ -60,7 +60,7 @@
                   (valorCambio)="cambiar(l.item, $event)"
                 />
                 <strong class="subtotal">S/ {{ l.item.precio * l.item.cantidad | number: '1.2-2' }}</strong>
-                <button type="button" class="quitar" (click)="quitar(l.item.productoId)" [attr.aria-label]="'Quitar ' + l.item.nombre + ' del pedido'">
+                <button type="button" class="quitar" (click)="quitar(l.item)" [attr.aria-label]="'Quitar ' + l.item.nombre + ' del pedido'">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg>
                 </button>
               </div>

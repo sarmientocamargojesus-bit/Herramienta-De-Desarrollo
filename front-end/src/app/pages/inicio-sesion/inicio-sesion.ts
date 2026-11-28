@@ -2,6 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { AvisosService } from '../../services/avisos.service';
 import { CarritoService } from '../../services/carrito.service';
 import { mensajeError } from '../../shared/errores';
 import { SesionService } from '../../services/sesion.service';
@@ -15,6 +16,7 @@ export class InicioSesion {
   private readonly carrito = inject(CarritoService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
+  private readonly avisos = inject(AvisosService);
   readonly formulario = this.fb.nonNullable.group({ correo: ['', [Validators.required, Validators.email, correoConDominio]], contrasena: ['', Validators.required] });
   readonly enviando = signal(false);
   readonly error = signal('');
@@ -34,6 +36,8 @@ export class InicioSesion {
     const { correo, contrasena } = this.formulario.getRawValue();
     this.sesion.iniciar(correo, contrasena).subscribe({
       next: respuesta => {
+        this.avisos.cerrarErrores();
+        this.avisos.exito('Sesión iniciada. ¡Qué bueno verte de nuevo!');
         if (respuesta.rol !== 'CLIENTE') { this.enviando.set(false); void this.router.navigateByUrl('/gestion'); return; }
         this.carrito.importarInvitado().subscribe({
           next: () => { this.enviando.set(false); this.irDestino(); },
@@ -43,8 +47,9 @@ export class InicioSesion {
       // En el login, un 401 significa credenciales incorrectas, no una sesión vencida.
       error: error => {
         this.enviando.set(false);
-        this.error.set(error instanceof HttpErrorResponse && error.status === 401
-          ? 'El correo o la contraseña son incorrectos.' : mensajeError(error));
+        const credenciales = error instanceof HttpErrorResponse && error.status === 401;
+        this.error.set(credenciales ? 'El correo o la contraseña son incorrectos.' : mensajeError(error));
+        if (credenciales) this.avisos.error('Correo o contraseña incorrectos.');
       }
     });
   }

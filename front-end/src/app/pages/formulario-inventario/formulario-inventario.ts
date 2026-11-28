@@ -68,10 +68,14 @@ export class FormularioInventario implements OnInit {
     this.enviando.set(true); this.error.set('');
     this.servicio.ajustarStock(this.id, ajuste).subscribe({
       next: actualizado => {
-        this.avisos.exito(`Stock de ${actualizado.producto.nombre} actualizado: ${actualizado.producto.stock} unidades.`);
+        const { nombre, stock } = actualizado.producto;
+        this.avisos.exito(`Stock de ${nombre} actualizado: ${stock} unidades.`);
+        const estado = estadoStock(stock, actualizado.stockMinimo);
+        if (estado === 'AGOTADO') this.avisos.advertencia(`${nombre} quedó agotado: ya no se puede comprar en la tienda.`);
+        else if (estado === 'STOCK BAJO') this.avisos.advertencia(`${nombre} quedó en stock bajo (${stock} unidades).`);
         void this.router.navigateByUrl('/gestion/inventario');
       },
-      error: e => { this.error.set(mensajeError(e)); this.enviando.set(false); },
+      error: e => { this.error.set(mensajeError(e)); this.avisos.error(mensajeError(e)); this.enviando.set(false); },
     });
   }
 }

@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { AvisosService } from '../../services/avisos.service';
 import { CarritoService } from '../../services/carrito.service';
 import { SesionService } from '../../services/sesion.service';
 import { AvisoExito } from '../../shared/aviso-exito/aviso-exito';
@@ -22,7 +23,7 @@ const ICONOS = {
 
 @Component({ imports: [RouterOutlet, RouterLink, RouterLinkActive, AvisoExito], selector: 'app-panel-gestion', templateUrl: './panel-gestion.html', styleUrl: './panel-gestion.scss' })
 export class PanelGestion {
-  readonly sesion = inject(SesionService); private readonly carrito = inject(CarritoService); private readonly router = inject(Router);
+  readonly sesion = inject(SesionService); private readonly carrito = inject(CarritoService); private readonly router = inject(Router); private readonly avisos = inject(AvisosService);
   readonly iconos = ICONOS;
   // Operación: lo que comparten empleado y administrador. Administración: solo el administrador.
   readonly operacion: Seccion[] = [
@@ -41,5 +42,5 @@ export class PanelGestion {
   readonly correo = computed(() => this.sesion.sesion()?.correo ?? '');
   readonly inicial = computed(() => this.correo().charAt(0).toUpperCase() || '?');
   readonly rolTexto = computed(() => this.esAdministrador() ? 'Administrador' : 'Empleado');
-  salir(): void { this.sesion.salir(); this.carrito.cargar().subscribe(); void this.router.navigateByUrl('/'); }
+  salir(): void { this.sesion.salir(); this.carrito.cargar().subscribe(); this.avisos.exito('Sesión cerrada. ¡Vuelve pronto!'); void this.router.navigateByUrl('/'); }
 }

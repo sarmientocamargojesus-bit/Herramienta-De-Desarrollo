@@ -21,5 +21,5 @@ export class GestionProductos implements OnInit {
   ngOnInit():void{this.cargar()}
   cargar():void{this.error.set('');this.reintentable.set(false);this.cargando.set(true);this.servicio.productos().subscribe({next:p=>{this.productos.set(p);this.cargando.set(false)},error:e=>{this.error.set(mensajeError(e));this.reintentable.set(esReintentable(e));this.cargando.set(false)}})}
   // Un segundo clic mientras se espera la respuesta no envía otra petición.
-  eliminar():void{const p=this.elegido();if(!p||this.eliminando())return;this.eliminando.set(true);this.servicio.eliminarProducto(p.id).subscribe({next:()=>{this.elegido.set(null);this.eliminando.set(false);this.avisos.exito(`Producto «${p.nombre}» eliminado.`);this.cargar()},error:e=>{this.elegido.set(null);this.eliminando.set(false);this.reintentable.set(false);this.error.set(mensajeError(e))}})}
+  eliminar():void{const p=this.elegido();if(!p||this.eliminando())return;this.eliminando.set(true);this.servicio.eliminarProducto(p.id).subscribe({next:()=>{this.elegido.set(null);this.eliminando.set(false);this.avisos.exito(`Producto «${p.nombre}» eliminado.`);this.cargar()},error:e=>{this.elegido.set(null);this.eliminando.set(false);this.reintentable.set(false);this.error.set(mensajeError(e));this.avisos.error(mensajeError(e))}})}
 }

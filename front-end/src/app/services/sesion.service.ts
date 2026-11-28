@@ -3,6 +3,7 @@ import { computed, inject, Injectable, signal } from '@angular/core';
 import { tap } from 'rxjs';
 import { Rol, Usuario } from '../models/product';
 import { API_URL } from './api.config';
+import { AvisosService } from './avisos.service';
 
 interface RespuestaLogin { token: string; tipo: string; expiraEnSegundos: number; correo: string; rol: Rol; }
 interface SesionGuardada extends RespuestaLogin { venceEn: number; }
@@ -22,6 +23,7 @@ function leerSesion(): SesionGuardada | null {
 export class SesionService {
   private readonly http = inject(HttpClient);
   private readonly api = inject(API_URL);
+  private readonly avisos = inject(AvisosService);
   private readonly estado = signal<SesionGuardada | null>(leerSesion());
   readonly sesion = this.estado.asReadonly();
   readonly autenticado = computed(() => !!this.token());
@@ -61,6 +63,11 @@ export class SesionService {
   private programarVencimiento(): void {
     clearTimeout(this.temporizador);
     const sesion = this.estado();
-    if (sesion) this.temporizador = setTimeout(() => this.salir(), Math.max(0, sesion.venceEn - Date.now()));
+    if (sesion) this.temporizador = setTimeout(() => this.vencer(), Math.max(0, sesion.venceEn - Date.now()));
+  }
+
+  private vencer(): void {
+    this.salir();
+    this.avisos.advertencia('Tu sesión venció. Inicia sesión de nuevo para continuar.');
   }
 }

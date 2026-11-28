@@ -1,7 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvisosService } from '../../services/avisos.service';
+import { AvisosService, TipoAviso } from '../../services/avisos.service';
 
+// Muestra la pila de avisos (éxito, error, advertencia, información) arriba a la derecha.
 @Component({
   imports: [RouterLink],
   selector: 'app-aviso-exito',
@@ -10,4 +11,5 @@ import { AvisosService } from '../../services/avisos.service';
 })
 export class AvisoExito {
   readonly avisos = inject(AvisosService);
+  readonly iconos: Record<TipoAviso, string> = { exito: '✓', error: '!', advertencia: '!', info: 'i' };
 }

@@ -1,9 +1,15 @@
-@if (avisos.mensaje(); as mensaje) {
-  <div class="aviso-exito" role="status">
-    <span>{{ mensaje }}</span>
-    @if (avisos.enlace(); as enlace) {
-      <a [routerLink]="enlace.ruta" (click)="avisos.cerrar()">{{ enlace.texto }}</a>
-    }
-    <button type="button" aria-label="Cerrar aviso" (click)="avisos.cerrar()">×</button>
-  </div>
-}
+<div class="avisos">
+  @for (a of avisos.avisos(); track a.id) {
+    <div class="aviso" [class]="'aviso ' + a.tipo" [attr.role]="a.tipo === 'error' ? 'alert' : 'status'">
+      <span class="icono" aria-hidden="true">{{ iconos[a.tipo] }}</span>
+      <span class="texto">{{ a.texto }}</span>
+      @if (a.enlace; as enlace) {
+        <a [routerLink]="enlace.ruta" (click)="avisos.cerrar(a.id)">{{ enlace.texto }}</a>
+      }
+      @if (a.accion; as accion) {
+        <button type="button" class="accion" (click)="avisos.ejecutar(a)">{{ accion.texto }}</button>
+      }
+      <button type="button" class="cerrar" aria-label="Cerrar aviso" (click)="avisos.cerrar(a.id)">×</button>
+    </div>
+  }
+</div>

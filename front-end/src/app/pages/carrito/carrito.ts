@@ -75,15 +75,15 @@ export class Carrito implements OnInit {
     } catch (e) { this.error.set(mensajeError(e)); }
   }
 
-  quitar(id: number): void { this.servicio.quitar(id).subscribe({ error: e => this.error.set(mensajeError(e)) }); }
+  quitar(item: CarritoItem): void { this.servicio.quitarConAviso(item).subscribe({ error: e => this.error.set(mensajeError(e)) }); }
 
   agregarSugerencia(producto: Producto): void {
     this.error.set('');
     try {
       this.servicio.agregar(producto).subscribe({
         next: () => this.avisos.exito(`${producto.nombre} se agregó a tu pedido.`),
-        error: e => this.error.set(mensajeError(e)),
+        error: e => { this.error.set(mensajeError(e)); this.avisos.error(mensajeError(e)); },
       });
-    } catch (e) { this.error.set(mensajeError(e)); }
+    } catch (e) { this.error.set(mensajeError(e)); this.avisos.error(mensajeError(e)); }
   }
 }

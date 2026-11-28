@@ -3,6 +3,7 @@ import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { mensajeError } from '../../shared/errores';
+import { AvisosService } from '../../services/avisos.service';
 import { SesionService } from '../../services/sesion.service';
 import { camposIguales, correoConDominio, noSoloEspacios } from '../../shared/validadores';
 import { MensajeError } from '../../shared/mensaje-error/mensaje-error';
@@ -12,6 +13,7 @@ export class Registro {
   private readonly fb = inject(FormBuilder);
   private readonly sesion = inject(SesionService);
   private readonly router = inject(Router);
+  private readonly avisos = inject(AvisosService);
   readonly formulario = this.fb.nonNullable.group({
     nombre: ['', [Validators.required, Validators.maxLength(100), noSoloEspacios]],
     correo: ['', [Validators.required, Validators.email, correoConDominio, Validators.maxLength(150)]],
@@ -30,7 +32,7 @@ export class Registro {
     const { confirmarContrasena, ...datos } = this.formulario.getRawValue();
     this.sesion.registrar(datos).subscribe({
       // Al crear la cuenta se pasa al login con el correo ya escrito (en el estado, no en la URL).
-      next: () => { this.enviando.set(false); void this.router.navigateByUrl('/iniciar-sesion', { state: { correo: datos.correo.trim().toLowerCase() } }); },
+      next: () => { this.enviando.set(false); this.avisos.exito('Cuenta creada. Inicia sesión con tu correo.'); void this.router.navigateByUrl('/iniciar-sesion', { state: { correo: datos.correo.trim().toLowerCase() } }); },
       error: error => {
         this.enviando.set(false);
         // 409 en el registro significa que el correo ya existe: el aviso se muestra junto a ese campo.

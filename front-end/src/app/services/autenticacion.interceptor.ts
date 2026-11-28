@@ -3,6 +3,7 @@ import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
 import { API_URL } from './api.config';
+import { AvisosService } from './avisos.service';
 import { SesionService } from './sesion.service';
 
 const es401 = (error: unknown) => error instanceof HttpErrorResponse && error.status === 401;
@@ -11,6 +12,7 @@ export const autenticacionInterceptor: HttpInterceptorFn = (peticion, siguiente)
   const sesion = inject(SesionService);
   const router = inject(Router);
   const api = inject(API_URL);
+  const avisos = inject(AvisosService);
   const token = sesion.token();
   // El token solo se envía a la API propia, nunca a otros sitios.
   if (!token || !peticion.url.startsWith(`${api}/`)) return siguiente(peticion);
@@ -27,6 +29,7 @@ export const autenticacionInterceptor: HttpInterceptorFn = (peticion, siguiente)
         if (es401(reintento) && !actual.startsWith('/iniciar-sesion')) {
           // Si la navegación no se completa, el error de la petición igual llega a la página.
           router.navigate(['/iniciar-sesion'], { queryParams: { volver: actual } }).catch(() => undefined);
+          avisos.advertencia('Tu sesión venció. Inicia sesión de nuevo para continuar.');
         }
         return throwError(() => reintento);
       }));

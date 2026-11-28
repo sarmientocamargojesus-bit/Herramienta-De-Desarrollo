@@ -71,6 +71,6 @@ export class CarritoLateral {
 
   quitar(item: CarritoItem): void {
     this.error.set('');
-    this.carrito.quitar(item.productoId).subscribe({ error: e => this.error.set(mensajeError(e)) });
+    this.carrito.quitarConAviso(item).subscribe({ error: e => this.error.set(mensajeError(e)) });
   }
 }

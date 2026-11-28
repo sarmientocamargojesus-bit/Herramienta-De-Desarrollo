@@ -36,7 +36,7 @@ describe('Avisos de éxito en gestión', () => {
     http.expectOne('/api/productos').flush([]);
   });
 
-  it('no avisa éxito si la API rechaza la eliminación', () => {
+  it('si la API rechaza la eliminación, no avisa éxito sino un error', () => {
     const fixture = TestBed.createComponent(GestionProductos);
     fixture.detectChanges();
     const http = TestBed.inject(HttpTestingController);
@@ -47,7 +47,8 @@ describe('Avisos de éxito en gestión', () => {
     http.expectOne(req => req.method === 'DELETE')
       .flush({ mensaje: 'La operación viola una restricción de datos' }, { status: 409, statusText: 'Conflict' });
 
-    expect(TestBed.inject(AvisosService).mensaje()).toBe('');
+    const avisos = TestBed.inject(AvisosService).avisos();
+    expect(avisos.map(a => [a.tipo, a.texto])).toEqual([['error', 'La operación viola una restricción de datos']]);
     expect(fixture.componentInstance.error()).toBe('La operación viola una restricción de datos');
   });
 

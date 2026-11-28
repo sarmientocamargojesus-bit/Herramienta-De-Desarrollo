@@ -76,7 +76,7 @@ export class FormularioProducto implements OnInit {
         if (archivo) this.subirImagen(producto.id, archivo);
         else { this.enviando.set(false); this.avisos.exito('Producto guardado.'); void this.router.navigateByUrl('/gestion/productos'); }
       },
-      error: error => { this.error.set(mensajeError(error)); this.enviando.set(false); }
+      error: error => { this.error.set(mensajeError(error)); this.avisos.error(mensajeError(error)); this.enviando.set(false); }
     });
   }
 
@@ -86,7 +86,7 @@ export class FormularioProducto implements OnInit {
     this.enviando.set(true);
     this.servicio.quitarImagen(id).subscribe({
       next: () => { this.imagenVersion.update(version => version + 1); this.tieneImagen.set(false); this.aviso.set('La imagen se quitó. Se mostrará la ilustración de la categoría.'); this.enviando.set(false); },
-      error: error => { this.error.set(mensajeError(error)); this.enviando.set(false); }
+      error: error => { this.error.set(mensajeError(error)); this.avisos.error(mensajeError(error)); this.enviando.set(false); }
     });
   }
 

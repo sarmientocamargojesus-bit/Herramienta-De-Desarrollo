@@ -3,6 +3,7 @@ import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { PanelCarritoService } from '../../services/panel-carrito.service';
+import { AvisosService } from '../../services/avisos.service';
 import { CarritoService } from '../../services/carrito.service';
 import { CatalogoService } from '../../services/catalogo.service';
 import { esReintentable, mensajeError } from '../../shared/errores';
@@ -26,6 +27,7 @@ export class Inicio implements OnInit {
   private readonly api = inject(CatalogoService);
   private readonly carrito = inject(CarritoService);
   private readonly panel = inject(PanelCarritoService);
+  private readonly avisos = inject(AvisosService);
   private readonly router = inject(Router);
   readonly productos = signal<Producto[]>([]);
   readonly categorias = signal<{ label: string; value: string }[]>([{ label: 'Todos', value: 'TODAS' }]);
@@ -79,8 +81,14 @@ export class Inicio implements OnInit {
       this.carrito.agregar(producto).subscribe({
         // Al agregar se abre el panel lateral con el pedido.
         next: () => { this.panel.abrir(); this.error.set(''); },
-        error: error => this.error.set(mensajeError(error))
+        error: error => this.avisarError(error)
       });
-    } catch (error) { this.error.set(mensajeError(error)); }
+    } catch (error) { this.avisarError(error); }
+  }
+
+  // El error de agregar también va a un aviso: la caja roja de la sección puede quedar fuera de la vista.
+  private avisarError(error: unknown): void {
+    this.error.set(mensajeError(error));
+    this.avisos.error(mensajeError(error));
   }
 }

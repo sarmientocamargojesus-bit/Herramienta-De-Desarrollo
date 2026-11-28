@@ -4,6 +4,8 @@ import { catchError, concat, defer, from, lastValueFrom, map, Observable, of, sw
 import { CarritoItem, DetallePedido, Producto } from '../models/product';
 import { API_URL } from './api.config';
 import { SesionService } from './sesion.service';
+import { AvisosService } from './avisos.service';
+import { mensajeError } from '../shared/errores';
 
 const CLAVE = 'fast-food-carrito-invitado';
 
@@ -25,6 +27,7 @@ export class CarritoService {
   private readonly http = inject(HttpClient);
   private readonly api = inject(API_URL);
   private readonly sesion = inject(SesionService);
+  private readonly avisos = inject(AvisosService);
   readonly items = signal<CarritoItem[]>(leerInvitado());
 
   private ultimaOperacion: Promise<unknown> = Promise.resolve();
@@ -109,6 +112,22 @@ export class CarritoService {
     const nuevos = leerInvitado().filter(item => item.productoId !== productoId);
     this.guardarInvitado(nuevos);
     return of(nuevos);
+  }
+
+  // Quita el producto y ofrece "Deshacer" en un aviso durante unos segundos.
+  quitarConAviso(item: CarritoItem): Observable<CarritoItem[]> {
+    return this.quitar(item.productoId).pipe(tap(() => this.avisos.info(`Se quitó ${item.nombre}.`, 6000,
+      { texto: 'Deshacer', ejecutar: () => this.devolver(item) })));
+  }
+
+  // Vuelve a agregar lo quitado, con el stock de hoy.
+  private devolver(item: CarritoItem): void {
+    const cantidad = Math.min(item.cantidad, item.stock);
+    if (cantidad < 1) { this.avisos.error(`${item.nombre} ya no tiene stock.`); return; }
+    const producto: Producto = { id: item.productoId, nombre: item.nombre, descripcion: '', precio: item.precio, stock: item.stock, categoria: '' };
+    try {
+      this.agregar(producto, cantidad).subscribe({ error: e => this.avisos.error(mensajeError(e)) });
+    } catch (e) { this.avisos.error(mensajeError(e)); }
   }
 
   // "Volver a pedir": agrega las líneas de un pedido anterior con el stock de hoy. Si un producto ya no

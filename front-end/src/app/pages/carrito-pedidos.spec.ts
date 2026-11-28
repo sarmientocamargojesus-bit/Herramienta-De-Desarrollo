@@ -19,6 +19,8 @@ const linea = (id: number, p: Producto, cantidad: number): Linea => ({ id, produ
 
 describe('Carrito y Mis pedidos', () => {
   beforeEach(() => {
+    // Empieza sin carrito ni sesión, aunque otra prueba haya dejado datos en el navegador.
+    localStorage.removeItem(CARRITO); sessionStorage.removeItem(SESION);
     TestBed.configureTestingModule({
       providers: [
         provideHttpClient(), provideHttpClientTesting(),

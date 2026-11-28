@@ -7,6 +7,7 @@ import { Producto } from '../../models/product';
 import { CarritoService } from '../../services/carrito.service';
 import { CatalogoService } from '../../services/catalogo.service';
 import { PanelCarritoService } from '../../services/panel-carrito.service';
+import { AvisosService } from '../../services/avisos.service';
 import { CatalogoProductos } from '../../components/catalogo-productos/catalogo-productos';
 import { esReintentable, mensajeError } from '../../shared/errores';
 import { IndicadorCarga } from '../../shared/indicador-carga/indicador-carga';
@@ -27,6 +28,7 @@ export class Menu implements OnInit {
   private readonly api = inject(CatalogoService);
   private readonly carrito = inject(CarritoService);
   private readonly panel = inject(PanelCarritoService);
+  private readonly avisos = inject(AvisosService);
   private readonly ruta = inject(ActivatedRoute);
   private readonly router = inject(Router);
 
@@ -113,9 +115,15 @@ export class Menu implements OnInit {
     try {
       this.carrito.agregar(producto).subscribe({
         next: () => { this.panel.abrir(); this.error.set(''); },
-        error: e => this.error.set(mensajeError(e)),
+        error: e => this.avisarError(e),
       });
-    } catch (e) { this.error.set(mensajeError(e)); }
+    } catch (e) { this.avisarError(e); }
+  }
+
+  // El error de agregar también va a un aviso: la caja roja de arriba puede quedar fuera de la vista.
+  private avisarError(error: unknown): void {
+    this.error.set(mensajeError(error));
+    this.avisos.error(mensajeError(error));
   }
 
   private ordenar(lista: Producto[]): Producto[] {
