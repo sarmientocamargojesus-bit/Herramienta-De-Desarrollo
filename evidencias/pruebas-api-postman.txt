@@ -1,0 +1,351 @@
+Colección de Postman ejecutada con Newman
+Colección: postman/collections/Fast-Food-API.postman_collection.json
+Entorno: Fast Food - Local (backend en http://localhost:8080 con una base PostgreSQL creada con database/01 y 02)
+Comando: npx newman run postman/collections/Fast-Food-API.postman_collection.json -e <entorno con adminEmail y adminPassword>
+Fecha: 2026-11-27 22:20 (hora de Lima)
+
+newman
+
+Fast Food API
+
+□ 1. Autenticación
+└ Iniciar sesión como administrador
+  POST http://localhost:8080/api/auth/login [200 OK, 684B, 607ms]
+  √  Responde 200
+  √  Devuelve un token Bearer del administrador
+
+└ Contraseña incorrecta
+  POST http://localhost:8080/api/auth/login [401 Unauthorized, 504B, 145ms]
+  √  Rechaza la contraseña incorrecta con 401
+
+└ Ruta protegida sin token
+  GET http://localhost:8080/api/usuarios [401 Unauthorized, 543B, 17ms]
+  √  Sin token responde 401
+
+□ 2. Catálogo público
+└ Listar productos
+  GET http://localhost:8080/api/productos [200 OK, 3.44kB, 18ms]
+  √  Responde 200
+  √  Devuelve el menú
+  √  Hay un producto con al menos 5 unidades para las pruebas
+
+└ Ver un producto
+  GET http://localhost:8080/api/productos/2 [200 OK, 492B, 33ms]
+  √  Responde 200
+  √  Es el producto pedido
+
+└ Producto inexistente
+  GET http://localhost:8080/api/productos/999999 [404 Not Found, 492B, 22ms]
+  √  Responde 404
+
+└ Foto de un producto
+  GET http://localhost:8080/api/productos/2/imagen [404 Not Found, 493B, 78ms]
+  √  Devuelve la foto o 404 si aún no tiene
+
+└ Categorías activas
+  GET http://localhost:8080/api/categorias/activas [200 OK, 728B, 17ms]
+  √  Responde 200
+  √  Todas están activas
+
+└ JPQL: buscar por nombre
+  GET http://localhost:8080/api/productos/buscar?nombre=burger [200 OK, 1.05kB, 28ms]
+  √  Responde 200
+  √  Cada resultado contiene el texto buscado
+
+└ JPQL: la búsqueda trata % como texto
+  GET http://localhost:8080/api/productos/buscar?nombre=%25 [200 OK, 327B, 19ms]
+  √  Responde 200
+  √  Un % no devuelve todo el menú
+
+└ JPQL: productos con stock
+  GET http://localhost:8080/api/productos/disponibles [200 OK, 3.44kB, 51ms]
+  √  Responde 200
+  √  Todos tienen stock
+
+└ JPQL: rango de precios
+  GET http://localhost:8080/api/productos/rango-precios?minimo=10&maximo=25 [200 OK, 1.57kB, 28ms]
+  √  Responde 200
+  √  Todos están dentro del rango
+
+└ JPQL: ordenados por precio
+  GET http://localhost:8080/api/productos/ordenados-precio [200 OK, 3.44kB, 31ms]
+  √  Responde 200
+  √  De mayor a menor precio
+
+□ 3. Gestión del catálogo (administrador)
+└ Registrar producto
+  POST http://localhost:8080/api/productos [201 Created, 558B, 108ms]
+  √  Responde 201
+  √  Queda en su categoría
+
+└ Registrar producto con precio inválido
+  POST http://localhost:8080/api/productos [400 Bad Request, 501B, 21ms]
+  √  Responde 400
+
+└ Actualizar producto
+  PUT http://localhost:8080/api/productos/19 [200 OK, 525B, 92ms]
+  √  Responde 200
+  √  Guarda el nuevo precio
+
+└ Un cliente no puede crear productos
+  POST http://localhost:8080/api/productos [401 Unauthorized, 544B, 12ms]
+  √  Sin rol de administrador no puede crear productos
+
+└ Eliminar producto
+  DELETE http://localhost:8080/api/productos/19 [204 No Content, 282B, 98ms]
+  √  Responde 204
+
+└ El producto eliminado ya no existe
+  GET http://localhost:8080/api/productos/19 [404 Not Found, 484B, 17ms]
+  √  Responde 404
+
+└ Registrar categoría
+  POST http://localhost:8080/api/categorias [201 Created, 462B, 77ms]
+  √  Responde 201
+
+└ Eliminar categoría
+  DELETE http://localhost:8080/api/categorias/11 [204 No Content, 282B, 79ms]
+  √  Responde 204
+
+□ 4. Usuarios y roles
+└ Registrar cliente (aunque pida otro rol)
+  POST http://localhost:8080/api/usuarios [201 Created, 530B, 379ms]
+  √  Responde 201
+  √  Siempre queda como CLIENTE
+  √  No devuelve la contraseña
+
+└ Correo repetido
+  POST http://localhost:8080/api/usuarios [409 Conflict, 522B, 21ms]
+  √  Rechaza un correo ya registrado
+
+└ Iniciar sesión como cliente
+  POST http://localhost:8080/api/auth/login [200 OK, 684B, 950ms]
+  √  Responde 200
+
+└ Registrar futuro empleado
+  POST http://localhost:8080/api/usuarios [201 Created, 519B, 330ms]
+  √  Responde 201
+
+└ Cambiar su rol a EMPLEADO
+  PUT http://localhost:8080/api/usuarios/7/rol [200 OK, 481B, 343ms]
+  √  Responde 200
+  √  Ahora es EMPLEADO
+
+└ Iniciar sesión como empleado
+  POST http://localhost:8080/api/auth/login [200 OK, 689B, 160ms]
+  √  Responde 200
+  √  El token es de EMPLEADO
+
+└ Un cliente no puede listar usuarios
+  GET http://localhost:8080/api/usuarios [403 Forbidden, 508B, 23ms]
+  √  Responde 403
+
+└ El administrador lista usuarios
+  GET http://localhost:8080/api/usuarios [200 OK, 1.1kB, 37ms]
+  √  Responde 200
+  √  Incluye al cliente registrado
+
+└ Buscar usuario por correo
+  GET http://localhost:8080/api/usuarios/correo?correo=cliente.1795835708331@postman.test [200 OK, 491B, 30ms]
+  √  Responde 200
+
+□ 5. Carrito y checkout (cliente)
+└ Agregar 2 unidades al carrito
+  PUT http://localhost:8080/api/carrito/productos/2 [200 OK, 451B, 164ms]
+  √  Responde 200
+  √  Guarda la cantidad
+
+└ Ver el carrito
+  GET http://localhost:8080/api/carrito [200 OK, 452B, 414ms]
+  √  Responde 200
+  √  Contiene el producto con su fecha de agregado
+
+└ Cantidad fuera de rango
+  PUT http://localhost:8080/api/carrito/productos/2 [400 Bad Request, 476B, 17ms]
+  √  Rechaza más de 100 unidades o más que el stock
+
+└ Checkout con referencia de pago incorrecta
+  POST http://localhost:8080/api/checkout [400 Bad Request, 489B, 32ms]
+  √  Responde 400
+  √  El mensaje explica el motivo
+
+└ Confirmar pedido y pago simulado
+  POST http://localhost:8080/api/checkout [200 OK, 461B, 305ms]
+  √  Responde 200
+  √  El pedido queda CONFIRMADO y el pago APROBADO
+
+└ El carrito queda vacío
+  GET http://localhost:8080/api/carrito [200 OK, 327B, 25ms]
+  √  Responde 200
+  √  Sin productos
+
+└ Mis pedidos
+  GET http://localhost:8080/api/pedidos/mios [200 OK, 773B, 76ms]
+  √  Responde 200
+  √  Incluye el pedido confirmado
+
+└ Detalles de mi pedido (JPQL)
+  GET http://localhost:8080/api/pedidos/1/detalles [200 OK, 565B, 196ms]
+  √  Responde 200
+  √  Tiene la línea con 2 unidades
+
+└ Pago de mi pedido
+  GET http://localhost:8080/api/pagos/pedido/1 [200 OK, 875B, 30ms]
+  √  Responde 200
+  √  Pago simulado APROBADO
+
+□ 6. Pedidos (empleado)
+└ Listar pedidos
+  GET http://localhost:8080/api/pedidos [200 OK, 773B, 23ms]
+  √  Responde 200
+
+└ Saltar de CONFIRMADO a ENTREGADO
+  PUT http://localhost:8080/api/pedidos/1/estado [409 Conflict, 514B, 33ms]
+  √  No permite saltarse pasos
+
+└ Pasar el pedido a EN_PREPARACION
+  PUT http://localhost:8080/api/pedidos/1/estado [200 OK, 776B, 72ms]
+  √  Responde 200
+  √  Queda EN_PREPARACION
+
+└ Pasar el pedido a LISTO
+  PUT http://localhost:8080/api/pedidos/1/estado [200 OK, 767B, 221ms]
+  √  Responde 200
+  √  Queda LISTO
+
+└ Pasar el pedido a ENTREGADO
+  PUT http://localhost:8080/api/pedidos/1/estado [200 OK, 771B, 177ms]
+  √  Responde 200
+  √  Queda ENTREGADO
+
+└ Un pedido entregado ya no se modifica
+  PUT http://localhost:8080/api/pedidos/1 [409 Conflict, 497B, 28ms]
+  √  Responde 409
+  √  El mensaje explica el motivo
+
+└ Pedidos por estado
+  GET http://localhost:8080/api/pedidos/estado/ENTREGADO [200 OK, 771B, 27ms]
+  √  Responde 200
+  √  Todos están ENTREGADO
+
+└ JPQL: total de pedidos entregados
+  GET http://localhost:8080/api/pedidos/total-por-estado/ENTREGADO [200 OK, 329B, 47ms]
+  √  Responde 200
+
+└ Crear pedido pendiente (sin descontar stock)
+  POST http://localhost:8080/api/pedidos/procesar [201 Created, 805B, 89ms]
+  √  Responde 201
+  √  Queda PENDIENTE
+
+└ Pagar el pedido pendiente
+  POST http://localhost:8080/api/pagos [201 Created, 915B, 242ms]
+  √  Responde 201
+  √  Pago APROBADO
+
+└ Pago duplicado
+  POST http://localhost:8080/api/pagos [409 Conflict, 486B, 35ms]
+  √  Responde 409
+
+□ 7. Inventario
+└ Listar inventario (empleado)
+  GET http://localhost:8080/api/inventarios [200 OK, 5.76kB, 54ms]
+  √  Responde 200
+
+└ Productos en o bajo el mínimo
+  GET http://localhost:8080/api/inventarios/bajo-minimo [200 OK, 632B, 36ms]
+  √  Responde 200
+
+└ Descontar stock (transacción)
+  PUT http://localhost:8080/api/productos/2/descontar-stock?cantidad=1 [200 OK, 492B, 102ms]
+  √  Responde 200
+
+└ Descontar más que el stock
+  PUT http://localhost:8080/api/productos/2/descontar-stock?cantidad=99999 [409 Conflict, 519B, 20ms]
+  √  Rechaza sin cambiar el stock (409)
+
+└ Un cliente no ve el inventario
+  GET http://localhost:8080/api/inventarios [403 Forbidden, 511B, 15ms]
+  √  Responde 403
+
+□ 8. Reportes de ventas
+└ Diario (últimos 14 días)
+  GET http://localhost:8080/api/reportes/ventas?periodo=DIA [200 OK, 1.86kB, 222ms]
+  √  Responde 200
+  √  Trae 14 periodos
+  √  Cuenta el pedido confirmado de hoy
+  √  El ranking trae productos ordenados por monto
+
+└ Semanal (últimas 12 semanas)
+  GET http://localhost:8080/api/reportes/ventas?periodo=SEMANA [200 OK, 1.68kB, 883ms]
+  √  Responde 200
+  √  Trae 12 periodos
+
+└ Mensual (últimos 12 meses)
+  GET http://localhost:8080/api/reportes/ventas?periodo=MES [200 OK, 1.67kB, 29ms]
+  √  Responde 200
+  √  Trae 12 periodos
+
+└ Total (todo el historial)
+  GET http://localhost:8080/api/reportes/ventas?periodo=TOTAL [200 OK, 628B, 37ms]
+  √  Responde 200
+  √  Trae al menos un periodo
+
+└ Un día elegido, por hora
+  GET http://localhost:8080/api/reportes/ventas?periodo=FECHA&fecha=2026-11-27 [200 OK, 2.76kB, 56ms]
+  √  Responde 200
+  √  Trae 24 periodos
+  √  Cuenta el pedido confirmado de hoy
+  √  El ranking trae productos ordenados por monto
+
+└ Un mes elegido, por día
+  GET http://localhost:8080/api/reportes/ventas?periodo=MES_ELEGIDO&fecha=2026-11 [200 OK, 3.39kB, 36ms]
+  √  Responde 200
+  √  Trae al menos un periodo
+
+└ Fecha futura
+  GET http://localhost:8080/api/reportes/ventas?periodo=FECHA&fecha=2026-11-28 [400 Bad Request, 485B, 21ms]
+  √  Responde 400
+  √  El mensaje explica el motivo
+
+└ Un cliente no ve los reportes
+  GET http://localhost:8080/api/reportes/ventas?periodo=DIA [403 Forbidden, 508B, 21ms]
+  √  Responde 403
+
+□ 9. Limpieza (administrador)
+└ Anular el pago (devuelve el stock)
+  DELETE http://localhost:8080/api/pagos/2 [204 No Content, 282B, 119ms]
+  √  Responde 204
+
+└ El pedido anulado queda CANCELADO
+  GET http://localhost:8080/api/pedidos/2 [200 OK, 770B, 24ms]
+  √  Responde 200
+  √  Estado CANCELADO
+
+└ Un usuario con pedidos no se elimina
+  DELETE http://localhost:8080/api/usuarios/6 [409 Conflict, 536B, 26ms]
+  √  Responde 409
+  √  El mensaje explica el motivo
+
+└ Eliminar el usuario empleado de prueba
+  DELETE http://localhost:8080/api/usuarios/7 [204 No Content, 282B, 71ms]
+  √  Responde 204
+
+┌─────────────────────────┬────────────────────┬────────────────────┐
+│                         │           executed │             failed │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              iterations │                  1 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│                requests │                 67 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│            test-scripts │                 67 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│      prerequest-scripts │                 70 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              assertions │                112 │                  0 │
+├─────────────────────────┴────────────────────┴────────────────────┤
+│ total run duration: 13.1s                                         │
+├───────────────────────────────────────────────────────────────────┤
+│ total data received: 39.16kB (approx)                             │
+├───────────────────────────────────────────────────────────────────┤
+│ average response time: 117ms [min: 12ms, max: 950ms, s.d.: 180ms] │
+└───────────────────────────────────────────────────────────────────┘

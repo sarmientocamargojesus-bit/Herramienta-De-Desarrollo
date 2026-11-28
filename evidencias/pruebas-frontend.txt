@@ -1,0 +1,185 @@
+Pruebas automáticas del frontend (Angular 22, Vitest, jsdom)
+Comando: cd front-end; npx ng test --watch=false
+Fecha: 2026-11-27 22:20 (hora de Lima)
+
+✓ src/app/app.spec.ts > App > contiene el punto de entrada de rutas
+✓ src/app/components/catalogo-productos/catalogo-productos.spec.ts > CatalogoProductos > muestra los productos recibidos
+✓ src/app/components/encabezado/encabezado.spec.ts > Encabezado > should create
+✓ src/app/components/filtro-categorias/filtro-categorias.spec.ts > FiltroCategorias > muestra las categorías recibidas
+✓ src/app/components/pie-pagina/pie-pagina.spec.ts > PiePagina > should create
+✓ src/app/components/portada-pie.spec.ts > Portada y pie de página > "Ver combos" avisa la categoría y solo aparece si COMBOS está activa
+✓ src/app/components/portada-pie.spec.ts > Portada y pie de página > "Ver mi pedido" se oculta para el personal
+✓ src/app/components/portada-pie.spec.ts > Portada y pie de página > Inicio destaca el combo disponible más económico y filtra al elegir una categoría
+✓ src/app/components/portada-pie.spec.ts > Portada y pie de página > el pie lleva al personal al panel de gestión
+✓ src/app/components/portada-pie.spec.ts > Portada y pie de página > el pie ofrece iniciar sesión o crear cuenta al visitante
+✓ src/app/components/portada-pie.spec.ts > Portada y pie de página > la vitrina arma categorías, selección variada, cifras y combos con el catálogo real
+✓ src/app/components/portada-pie.spec.ts > Portada y pie de página > muestra el pedido en curso y el producto destacado
+✓ src/app/components/portada/portada.spec.ts > Portada > should create
+✓ src/app/components/sobre-nosotros/sobre-nosotros.spec.ts > SobreNosotros > should create
+✓ src/app/components/tarjeta-producto/tarjeta-producto.spec.ts > TarjetaProducto > muestra el nombre del producto recibido
+✓ src/app/pages/acceso-denegado/acceso-denegado.spec.ts > AccesoDenegado > should create
+✓ src/app/pages/acciones-gestion.spec.ts > Acciones del administrador > advierte cuando el administrador cambia su propio rol
+✓ src/app/pages/acciones-gestion.spec.ts > Acciones del administrador > anular un pago pide confirmación, llama a DELETE y avisa cuando la API responde
+✓ src/app/pages/acciones-gestion.spec.ts > Acciones del administrador > desactivar una cuenta reenvía sus datos con activo en false y sin contraseña
+✓ src/app/pages/acciones-gestion.spec.ts > Acciones del administrador > el cambio de rol se envía solo después de confirmar
+✓ src/app/pages/avisos-gestion.spec.ts > Avisos de éxito en gestión > avisa que el producto se eliminó solo cuando la API lo confirma
+✓ src/app/pages/avisos-gestion.spec.ts > Avisos de éxito en gestión > avisa que la categoría se guardó después de la respuesta de la API
+✓ src/app/pages/avisos-gestion.spec.ts > Avisos de éxito en gestión > no avisa éxito si la API rechaza la eliminación
+✓ src/app/pages/cambio-rol/cambio-rol.spec.ts > CambioRol > should create
+✓ src/app/pages/carrito/carrito.spec.ts > Carrito > should create
+✓ src/app/pages/checkout/checkout.spec.ts > Checkout > permite confirmar por recojo después de intentar domicilio sin dirección
+✓ src/app/pages/checkout/checkout.spec.ts > Checkout > should create
+✓ src/app/pages/confirmacion-pedido/confirmacion-pedido.spec.ts > ConfirmacionPedido > should create
+✓ src/app/pages/correcciones-frontend.spec.ts > Correcciones del frontend > el carrito del visitante se actualiza con el precio vigente y quita productos borrados
+✓ src/app/pages/correcciones-frontend.spec.ts > Correcciones del frontend > el cliente y los pedidos entregados no muestran el botón de avance
+✓ src/app/pages/correcciones-frontend.spec.ts > Correcciones del frontend > el correo exige un dominio con punto, igual que el backend
+✓ src/app/pages/correcciones-frontend.spec.ts > Correcciones del frontend > el detalle de un producto de categoría inactiva no ofrece agregarlo
+✓ src/app/pages/correcciones-frontend.spec.ts > Correcciones del frontend > el filtro de pedidos incluye los estados nuevos con nombres legibles
+✓ src/app/pages/correcciones-frontend.spec.ts > Correcciones del frontend > el menú oculta los productos de categorías inactivas
+✓ src/app/pages/correcciones-frontend.spec.ts > Correcciones del frontend > en Gestión el detalle avanza el pedido al estado siguiente
+✓ src/app/pages/correcciones-frontend.spec.ts > Correcciones del frontend > un administrador no puede cambiar su propio rol
+✓ src/app/pages/correcciones-frontend.spec.ts > Correcciones del frontend > un pago de un pedido entregado no se puede anular
+✓ src/app/pages/detalle-pedido/detalle-pedido.spec.ts > DetallePedido > desde gestión regresa al listado de pedidos de gestión
+✓ src/app/pages/detalle-pedido/detalle-pedido.spec.ts > DetallePedido > desde la cuenta del cliente regresa a mis pedidos
+✓ src/app/pages/detalle-pedido/detalle-pedido.spec.ts > DetallePedido > el cliente ve su entrega pero no el bloque de datos del cliente
+✓ src/app/pages/detalle-pedido/detalle-pedido.spec.ts > DetallePedido > en gestión muestra los datos del cliente y de la entrega
+✓ src/app/pages/detalle-pedido/detalle-pedido.spec.ts > DetallePedido > muestra la fecha del pedido en formato legible
+✓ src/app/pages/detalle-pedido/detalle-pedido.spec.ts > DetallePedido > should create
+✓ src/app/pages/detalle-producto/detalle-producto.spec.ts > DetalleProducto > should create
+✓ src/app/pages/diseno-cliente/diseno-cliente.spec.ts > DisenoCliente > should create
+✓ src/app/pages/filtros-gestion.spec.ts > Filtros de las tablas de gestión > Inventario ordena lo más urgente primero, cuenta cada estado y filtra lo que hay que reponer
+✓ src/app/pages/filtros-gestion.spec.ts > Filtros de las tablas de gestión > Pedidos muestra primero los más recientes y filtra por estado y por número
+✓ src/app/pages/filtros-gestion.spec.ts > Filtros de las tablas de gestión > Productos filtra por nombre sin tildes y por categoría, y muestra el contador
+✓ src/app/pages/filtros-gestion.spec.ts > Filtros de las tablas de gestión > Usuarios filtra por rol y por correo
+✓ src/app/pages/formulario-categoria/formulario-categoria.spec.ts > FormularioCategoria > should create
+✓ src/app/pages/formulario-inventario/formulario-inventario.spec.ts > FormularioInventario > should create
+✓ src/app/pages/formulario-producto/formulario-producto.spec.ts > FormularioProducto > muestra un mensaje específico en cada campo inválido
+✓ src/app/pages/formulario-producto/formulario-producto.spec.ts > FormularioProducto > should create
+✓ src/app/pages/gestion-categorias/gestion-categorias.spec.ts > GestionCategorias > should create
+✓ src/app/pages/gestion-estados.spec.ts > Estado de stock en Inventario > marca agotado, stock bajo y disponible con el mismo criterio que el backend
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Categorías > muestra el indicador mientras carga
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Categorías > muestra la tabla cuando llegan datos
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Categorías > muestra solo el error si la petición falla
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Categorías > muestra un mensaje cuando no hay registros
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Categorías > no ofrece Reintentar ante un error que no se resuelve repitiendo la petición
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Categorías > ofrece Reintentar si el backend no responde y vuelve a cargar la lista
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Inventario > muestra el indicador mientras carga
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Inventario > muestra la tabla cuando llegan datos
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Inventario > muestra solo el error si la petición falla
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Inventario > muestra un mensaje cuando no hay registros
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Inventario > no ofrece Reintentar ante un error que no se resuelve repitiendo la petición
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Inventario > ofrece Reintentar si el backend no responde y vuelve a cargar la lista
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Pagos > muestra el indicador mientras carga
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Pagos > muestra la tabla cuando llegan datos
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Pagos > muestra solo el error si la petición falla
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Pagos > muestra un mensaje cuando no hay registros
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Pagos > no ofrece Reintentar ante un error que no se resuelve repitiendo la petición
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Pagos > ofrece Reintentar si el backend no responde y vuelve a cargar la lista
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Pedidos > muestra el indicador mientras carga
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Pedidos > muestra la tabla cuando llegan datos
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Pedidos > muestra solo el error si la petición falla
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Pedidos > muestra un mensaje cuando no hay registros
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Pedidos > no ofrece Reintentar ante un error que no se resuelve repitiendo la petición
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Pedidos > ofrece Reintentar si el backend no responde y vuelve a cargar la lista
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Productos > muestra el indicador mientras carga
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Productos > muestra la tabla cuando llegan datos
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Productos > muestra solo el error si la petición falla
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Productos > muestra un mensaje cuando no hay registros
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Productos > no ofrece Reintentar ante un error que no se resuelve repitiendo la petición
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Productos > ofrece Reintentar si el backend no responde y vuelve a cargar la lista
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Usuarios > muestra el indicador mientras carga
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Usuarios > muestra la tabla cuando llegan datos
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Usuarios > muestra solo el error si la petición falla
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Usuarios > muestra un mensaje cuando no hay registros
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Usuarios > no ofrece Reintentar ante un error que no se resuelve repitiendo la petición
+✓ src/app/pages/gestion-estados.spec.ts > Gestión de Usuarios > ofrece Reintentar si el backend no responde y vuelve a cargar la lista
+✓ src/app/pages/gestion-inventario/gestion-inventario.spec.ts > GestionInventario > should create
+✓ src/app/pages/gestion-pagos/gestion-pagos.spec.ts > GestionPagos > should create
+✓ src/app/pages/gestion-pedidos/gestion-pedidos.spec.ts > GestionPedidos > should create
+✓ src/app/pages/gestion-productos/gestion-productos.spec.ts > GestionProductos > should create
+✓ src/app/pages/gestion-usuarios/gestion-usuarios.spec.ts > GestionUsuarios > should create
+✓ src/app/pages/inicio-sesion/inicio-sesion.spec.ts > InicioSesion > indica credenciales incorrectas en lugar de sesión vencida
+✓ src/app/pages/inicio-sesion/inicio-sesion.spec.ts > InicioSesion > should create
+✓ src/app/pages/inicio/inicio.spec.ts > Inicio > al borrar la búsqueda vuelve a mostrar todo el menú
+✓ src/app/pages/inicio/inicio.spec.ts > Inicio > cancela la búsqueda anterior cuando cambia el texto
+✓ src/app/pages/inicio/inicio.spec.ts > Inicio > espera a que se deje de escribir y busca una sola vez
+✓ src/app/pages/inicio/inicio.spec.ts > Inicio > should create
+✓ src/app/pages/mis-pedidos/mis-pedidos.spec.ts > MisPedidos > should create
+✓ src/app/pages/pagina-no-encontrada/pagina-no-encontrada.spec.ts > PaginaNoEncontrada > should create
+✓ src/app/pages/panel-gestion/panel-gestion.spec.ts > PanelGestion > al empleado solo le muestra la sección de operación
+✓ src/app/pages/panel-gestion/panel-gestion.spec.ts > PanelGestion > muestra la cuenta en sesión y las dos secciones al administrador
+✓ src/app/pages/panel-gestion/panel-gestion.spec.ts > PanelGestion > should create
+✓ src/app/pages/registro/registro.spec.ts > Registro > envía los datos sin la confirmación de contraseña
+✓ src/app/pages/registro/registro.spec.ts > Registro > muestra el correo duplicado junto al campo y conserva los datos
+✓ src/app/pages/registro/registro.spec.ts > Registro > no envía el registro si las contraseñas no coinciden
+✓ src/app/pages/registro/registro.spec.ts > Registro > rechaza un nombre formado solo por espacios
+✓ src/app/pages/registro/registro.spec.ts > Registro > should create
+✓ src/app/pages/reportes-gestion/reportes-gestion.spec.ts > ReportesGestion > al cambiar a semanal pide ese periodo y rotula cada semana por su lunes
+✓ src/app/pages/reportes-gestion/reportes-gestion.spec.ts > ReportesGestion > busca un día elegido y lo muestra hora por hora
+✓ src/app/pages/reportes-gestion/reportes-gestion.spec.ts > ReportesGestion > busca un mes elegido día por día y al quitar el filtro vuelve a la vista diaria
+✓ src/app/pages/reportes-gestion/reportes-gestion.spec.ts > ReportesGestion > el menú del panel ofrece Reportes también al empleado
+✓ src/app/pages/reportes-gestion/reportes-gestion.spec.ts > ReportesGestion > el total muestra todo el historial mes a mes, con el año en cada barra
+✓ src/app/pages/reportes-gestion/reportes-gestion.spec.ts > ReportesGestion > muestra los totales, los gráficos y el ranking del reporte diario
+✓ src/app/pages/reportes-gestion/reportes-gestion.spec.ts > ReportesGestion > sin ventas en el periodo lo avisa en lugar del ranking
+✓ src/app/pages/resumen-gestion/resumen-gestion.spec.ts > ResumenGestion > calcula los indicadores con los datos de la API
+✓ src/app/pages/resumen-gestion/resumen-gestion.spec.ts > ResumenGestion > muestra mensajes cuando no hay pedidos ni productos por reponer
+✓ src/app/pages/resumen-gestion/resumen-gestion.spec.ts > ResumenGestion > si falla una consulta muestra el error y permite reintentar
+✓ src/app/pages/revision-frontend.spec.ts > Revisión del frontend > el carrito marca los productos sin stock suficiente y deja bajar la cantidad
+✓ src/app/pages/revision-frontend.spec.ts > Revisión del frontend > el formulario muestra la categoría inactiva del producto sin permitir guardarla
+✓ src/app/pages/revision-frontend.spec.ts > Revisión del frontend > el personal no ve "Agregar" ni puede llenar un carrito
+✓ src/app/pages/revision-frontend.spec.ts > Revisión del frontend > el visitante sí ve "Agregar"
+✓ src/app/pages/revision-frontend.spec.ts > Revisión del frontend > si la sesión venció en una ruta protegida, lleva al inicio de sesión
+✓ src/app/pages/revision-frontend.spec.ts > Revisión del frontend > una ruta pública que responde sin token no redirige
+✓ src/app/pages/tienda.spec.ts > Mejoras de la tienda > Mis pedidos muestra primero el pedido más reciente
+✓ src/app/pages/tienda.spec.ts > Mejoras de la tienda > después de registrarse va al login con el correo escrito, sin ponerlo en la URL
+✓ src/app/pages/tienda.spec.ts > Mejoras de la tienda > el checkout muestra el total del carrito antes de confirmar
+✓ src/app/pages/tienda.spec.ts > Mejoras de la tienda > el detalle agrega la cantidad elegida y muestra el aviso con enlace al carrito
+✓ src/app/pages/tienda.spec.ts > Mejoras de la tienda > el login permite mostrar la contraseña
+✓ src/app/pages/tienda.spec.ts > Mejoras de la tienda > el selector de cantidad respeta el mínimo y el máximo
+✓ src/app/services/avisos.service.spec.ts > AvisosService > muestra el aviso y lo oculta después de unos segundos
+✓ src/app/services/avisos.service.spec.ts > AvisosService > se puede cerrar manualmente
+✓ src/app/services/avisos.service.spec.ts > AvisosService > un aviso nuevo reemplaza al anterior y reinicia el tiempo
+✓ src/app/services/carrito.service.spec.ts > CarritoService del cliente > dos clics rápidos en Agregar guardan dos unidades
+✓ src/app/services/carrito.service.spec.ts > CarritoService del cliente > un error en una operación no bloquea la siguiente
+✓ src/app/services/integracion-api.spec.ts > Contratos HTTP del frontend > cambia solo el rol del usuario
+✓ src/app/services/integracion-api.spec.ts > Contratos HTTP del frontend > confirma el pedido en un solo endpoint sin guardar datos de pago reales
+✓ src/app/services/integracion-api.spec.ts > Contratos HTTP del frontend > consulta productos reales del backend
+✓ src/app/services/integracion-api.spec.ts > Contratos HTTP del frontend > envía el stock que se veía al editar un producto
+✓ src/app/services/integracion-api.spec.ts > Contratos HTTP del frontend > envía la foto del producto como multipart al backend
+✓ src/app/services/integracion-api.spec.ts > Contratos HTTP del frontend > todos los servicios usan la URL base configurada
+✓ src/app/services/sesion.service.spec.ts > SesionService > al cerrar la sesión el carrito vuelve a ser el del navegador
+✓ src/app/services/sesion.service.spec.ts > SesionService > cierra la sesión cuando el backend rechaza el token con 401
+✓ src/app/services/sesion.service.spec.ts > SesionService > cierra la sesión en la página cuando vence el token
+✓ src/app/services/sesion.service.spec.ts > SesionService > un 403 no cierra la sesión
+✓ src/app/services/sesion.service.spec.ts > SesionService > una ruta pública con un token rechazado se carga sin token
+✓ src/app/shared/dialogo-confirmacion/dialogo-confirmacion.spec.ts > DialogoConfirmacion > should create
+✓ src/app/shared/errores.spec.ts > Manejo de errores HTTP > explica que el servidor no está disponible ante 502, 503 y 504
+✓ src/app/shared/errores.spec.ts > Manejo de errores HTTP > explica un 404 sin mensaje del backend
+✓ src/app/shared/errores.spec.ts > Manejo de errores HTTP > solo permite reintentar sin conexión o ante fallas del servidor
+✓ src/app/shared/errores.spec.ts > Manejo de errores HTTP > usa el mensaje del backend cuando lo envía
+✓ src/app/shared/etiqueta-estado/etiqueta-estado.spec.ts > EtiquetaEstado > ADMINISTRADOR se muestra en tono admin como "Administrador"
+✓ src/app/shared/etiqueta-estado/etiqueta-estado.spec.ts > EtiquetaEstado > AGOTADO se muestra en tono peligro como "Agotado"
+✓ src/app/shared/etiqueta-estado/etiqueta-estado.spec.ts > EtiquetaEstado > APROBADO se muestra en tono exito como "Aprobado"
+✓ src/app/shared/etiqueta-estado/etiqueta-estado.spec.ts > EtiquetaEstado > CANCELADO se muestra en tono peligro como "Cancelado"
+✓ src/app/shared/etiqueta-estado/etiqueta-estado.spec.ts > EtiquetaEstado > CLIENTE se muestra en tono neutro como "Cliente"
+✓ src/app/shared/etiqueta-estado/etiqueta-estado.spec.ts > EtiquetaEstado > CONFIRMADO se muestra en tono exito como "Confirmado"
+✓ src/app/shared/etiqueta-estado/etiqueta-estado.spec.ts > EtiquetaEstado > EMPLEADO se muestra en tono info como "Empleado"
+✓ src/app/shared/etiqueta-estado/etiqueta-estado.spec.ts > EtiquetaEstado > ENTREGADO se muestra en tono exito como "Entregado"
+✓ src/app/shared/etiqueta-estado/etiqueta-estado.spec.ts > EtiquetaEstado > EN_PREPARACION se muestra en tono info como "En preparación"
+✓ src/app/shared/etiqueta-estado/etiqueta-estado.spec.ts > EtiquetaEstado > LISTO se muestra en tono info como "Listo"
+✓ src/app/shared/etiqueta-estado/etiqueta-estado.spec.ts > EtiquetaEstado > PENDIENTE se muestra en tono alerta como "Pendiente"
+✓ src/app/shared/etiqueta-estado/etiqueta-estado.spec.ts > EtiquetaEstado > STOCK BAJO se muestra en tono alerta como "Stock bajo"
+✓ src/app/shared/etiqueta-estado/etiqueta-estado.spec.ts > EtiquetaEstado > un valor desconocido se muestra en gris
+✓ src/app/shared/imagen-producto/imagen-producto.spec.ts > ImagenProducto > no pide la foto al backend cuando el producto indica que no tiene
+✓ src/app/shared/imagen-producto/imagen-producto.spec.ts > ImagenProducto > pide la foto al backend después de cambiarla aunque el producto no tuviera
+✓ src/app/shared/imagen-producto/imagen-producto.spec.ts > ImagenProducto > usa la ilustración cuando el backend no tiene foto
+✓ src/app/shared/indicador-carga/indicador-carga.spec.ts > IndicadorCarga > should create
+✓ src/app/shared/mensaje-error/mensaje-error.spec.ts > MensajeError > should create
+✓ src/app/shared/texto.spec.ts > Búsqueda de texto > busca en cualquiera de los campos y acepta números
+✓ src/app/shared/texto.spec.ts > Búsqueda de texto > ignora mayúsculas y tildes
+✓ src/app/shared/texto.spec.ts > Búsqueda de texto > una búsqueda vacía muestra todo
+✓ src/app/shared/validadores.spec.ts > Validadores personalizados > camposIguales marca el grupo cuando la confirmación es distinta
+✓ src/app/shared/validadores.spec.ts > Validadores personalizados > noSoloEspacios rechaza un texto formado solo por espacios
+
+Test Files  53 passed (53)
+Tests  178 passed (178)

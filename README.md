@@ -1,9 +1,52 @@
 # Fast Food - Sistema Web de Gestión de Pedidos y Ventas
 
-El avance actual contiene la API REST en Spring Boot (catálogo, usuarios,
-pedidos, carrito, checkout con pago simulado e inventario) y el frontend
-Angular de la carpeta `front-end`, que la consume. Aplica los conceptos
+El proyecto contiene la API REST en Spring Boot (catálogo, usuarios, pedidos,
+carrito, checkout con pago simulado, inventario y reportes de ventas) y el
+frontend Angular de la carpeta `front-end`, que la consume. Aplica los conceptos
 estudiados durante las semanas 2, 3, 6, 7, 8, 12, 13 y 14.
+
+## Aplicación desplegada
+
+**<https://fast-food-pamk.onrender.com>**
+
+Frontend y backend se publican juntos en Render (un solo servicio Docker) y la
+base de datos está en Supabase. En el plan gratuito el servicio se apaga tras
+unos 15 minutos sin visitas: la primera visita después puede tardar cerca de un
+minuto en abrir. El detalle del despliegue está en [DESPLIEGUE.md](DESPLIEGUE.md).
+
+## Entregables
+
+| Entregable | Dónde está |
+|---|---|
+| Código del backend Spring Boot | `src/` y `pom.xml` |
+| Código del frontend Angular | `front-end/` |
+| Scripts de la base de datos | [`database/`](#base-de-datos): esquema completo, datos iniciales y seguridad de Supabase |
+| Colección final de pruebas de API | [`postman/`](#colección-de-postman): colección con 67 peticiones y pruebas automáticas, y entornos local y Render |
+| Instalación, configuración y ejecución | [Ejecutar la aplicación](#ejecutar-la-aplicación) |
+| Credenciales de prueba | [Credenciales de prueba](#credenciales-de-prueba) |
+| URL desplegada | <https://fast-food-pamk.onrender.com> |
+| Evidencias de funcionamiento y pruebas | [`evidencias/`](evidencias/README.md): resultados de las pruebas y capturas |
+
+## Credenciales de prueba
+
+Cuentas de demostración creadas solo para probar la aplicación. No son cuentas
+personales y sus contraseñas no se usan en ningún otro lugar:
+
+| Rol | Correo | Contraseña | Puede |
+|---|---|---|---|
+| `CLIENTE` | `cliente.demo@fastfood.pe` | `prueba123` | Armar el carrito, confirmar pedidos con pago simulado y ver sus pedidos |
+| `EMPLEADO` | `empleado.demo@fastfood.pe` | `prueba123` | Entrar al panel: resumen, reportes, pedidos e inventario |
+
+La cuenta de `ADMINISTRADOR` no se publica, porque puede crear, modificar y
+eliminar datos: se entrega por separado al docente. En una instalación propia, el
+administrador se crea al arrancar el backend con `APP_ADMIN_EMAIL` y
+`APP_ADMIN_PASSWORD` (ver [Ejecutar la aplicación](#ejecutar-la-aplicación)).
+
+Los pagos son simulados: en el checkout no se ingresan datos reales de tarjeta
+ni de Yape, y la API solo acepta la referencia ficticia `DEMO-APROBADO`.
+
+Las dos cuentas de demostración se crean con `database/02-datos-iniciales.sql`,
+que guarda solo el hash BCrypt de sus contraseñas.
 
 ## Semana 2
 
@@ -129,7 +172,7 @@ Los estilos están escritos en SCSS y organizados en parciales dentro de `front-
 
 | Tabla | Propósito |
 |---|---|
-| `categorias` | Clasificación del menú: hamburguesas, combos, piqueos y bebidas |
+| `categorias` | Clasificación del menú: hamburguesas, combos, piqueos, bebidas y postres |
 | `productos` | Nombre, descripción, precio, categoría y stock disponible |
 | `usuarios` | Cuenta, correo, contraseña BCrypt, teléfono, dirección, rol y estado |
 | `pedidos` | Usuario cliente, dirección, teléfono, estado, subtotal, costo de entrega, total y fechas |
@@ -138,6 +181,52 @@ Los estilos están escritos en SCSS y organizados en parciales dentro de `front-
 | `inventarios` | Stock mínimo y fechas en que se detectó stock bajo o agotado |
 | `imagenes_producto` | Una foto opcional por producto, guardada aparte como bytes y tipo de contenido |
 | `carrito_items` | Productos, cantidades y fecha de agregado del carrito de cada cliente; uno por producto |
+
+## Base de datos
+
+La carpeta `database/` contiene los scripts para crear la base desde cero en
+PostgreSQL o Supabase. Se ejecutan en este orden desde el SQL Editor de Supabase
+(o con `psql`):
+
+| Script | Qué hace |
+|---|---|
+| `database/01-esquema.sql` | Crea las 9 tablas con sus claves, relaciones, restricciones e índices |
+| `database/02-datos-iniciales.sql` | Carga las 5 categorías, los 18 productos del menú, un stock mínimo para cada producto y las dos cuentas de demostración |
+| `database/03-seguridad-supabase.sql` | Activa RLS y quita el acceso directo de los roles públicos de Supabase (ver la sección siguiente) |
+
+Los tres scripts se pueden ejecutar más de una vez sin duplicar datos. El
+esquema coincide exactamente con las entidades JPA: el backend arranca sobre él
+con `spring.jpa.hibernate.ddl-auto=validate`. Con la configuración por defecto
+(`update`), Hibernate también crea las tablas que falten al iniciar, así que el
+paso 01 es opcional en una base vacía.
+
+Las fotos de los productos no se cargan por SQL: están en `imagenes-productos/`
+y se suben desde Gestión → Productos. Los scripts de `docs/` son las
+migraciones que se aplicaron a la base existente de Supabase durante el
+desarrollo; una base nueva no los necesita.
+
+```powershell
+docker run -d --name fastfood-db -e POSTGRES_PASSWORD=<clave> -e POSTGRES_DB=fastfood -p 5432:5432 postgres:16-alpine
+```
+
+```powershell
+Get-Content database\01-esquema.sql, database\02-datos-iniciales.sql | docker exec -i fastfood-db psql -U postgres -d fastfood
+```
+
+El primer comando crea un PostgreSQL local con Docker y el segundo carga el
+esquema y los datos. Después se configura en `.env` la conexión
+`SUPABASE_DB_URL=jdbc:postgresql://localhost:5432/fastfood`, con usuario
+`postgres` y la clave elegida.
+
+## Reportes de ventas
+
+Gestión → Reportes (administrador y empleado) muestra los pedidos pagados y
+las ventas en soles con gráficos de barras (Chart.js), por día (últimos 14 días),
+semana (12 semanas), mes (12 meses) o en total (todo el historial, mes a mes).
+También permite buscar un día específico, hora por hora, o un mes específico,
+día por día. Incluye el ticket promedio, los pedidos cancelados y un ranking de
+productos con su propio gráfico de unidades vendidas. Los datos llegan ya sumados
+desde `GET /api/reportes/ventas`, en dos consultas a la base.
 
 ## Fotos de productos
 
@@ -396,6 +485,10 @@ publicarse en GitHub. actualmente ese acceso directo no forma parte de la arquit
 | PUT | `/api/carrito/productos/{productoId}` | Establecer la cantidad de un producto en el carrito |
 | DELETE | `/api/carrito/productos/{productoId}` | Quitar un producto del carrito |
 | POST | `/api/checkout` | Confirmar pedido y pago simulado, descontar stock y vaciar carrito en una transacción |
+| PUT | `/api/pedidos/{id}/estado` | Avanzar el pedido: `CONFIRMADO` → `EN_PREPARACION` → `LISTO` → `ENTREGADO` (empleado o administrador) |
+| GET | `/api/reportes/ventas?periodo=DIA\|SEMANA\|MES\|TOTAL` | Pedidos, ventas y unidades por producto agrupados por periodo (empleado o administrador) |
+| GET | `/api/reportes/ventas?periodo=FECHA&fecha=AAAA-MM-DD` | Un día específico, hora por hora |
+| GET | `/api/reportes/ventas?periodo=MES_ELEGIDO&fecha=AAAA-MM` | Un mes específico, día por día |
 
 ### Carrito y confirmación del pedido
 
@@ -455,9 +548,9 @@ Ejemplo de producto:
 }
 ```
 
-Las solicitudes manuales se encuentran en `requests.http`. El archivo incluye
-login de administrador y cliente, captura automática del token en VS Code REST
-Client y ejemplos de consumo mediante `Authorization: Bearer`.
+La colección de Postman de la sección [Colección de Postman](#colección-de-postman)
+cubre todos estos endpoints con pruebas automáticas. Las solicitudes manuales
+anteriores siguen en `requests.http` (formato VS Code REST Client).
 
 ## Creación y edición de pedidos por la API
 
@@ -519,6 +612,46 @@ Las pruebas y la compilación del frontend se ejecutan desde `front-end`:
 npm test -- --watch=false
 npm run build
 ```
+
+### Colección de Postman
+
+`postman/collections/Fast-Food-API.postman_collection.json` contiene 67
+peticiones en 9 carpetas, en el orden de uso real del sistema:
+
+1. **Autenticación:** login, contraseña incorrecta y ruta protegida sin token.
+2. **Catálogo público:** productos, categorías y consultas JPQL.
+3. **Gestión del catálogo:** CRUD de productos y categorías.
+4. **Usuarios y roles:** registro, cambio de rol y permisos.
+5. **Carrito y checkout.**
+6. **Pedidos:** cambios de estado, pedido pendiente y pago simulado.
+7. **Inventario.**
+8. **Reportes de ventas.**
+9. **Limpieza.**
+
+Cada petición tiene pruebas automáticas (código de respuesta, datos y permisos),
+y los tokens e identificadores pasan solos de una petición a la siguiente. La
+colección crea sus propios datos con correos únicos, así que se puede ejecutar
+varias veces.
+
+Para usarla en Postman:
+
+1. Importa la colección y el entorno de `postman/environments/`:
+   - **Fast Food - Local:** `http://localhost:8080`;
+   - **Fast Food - Render:** la aplicación desplegada.
+2. En el entorno, completa `adminEmail` y `adminPassword` con la cuenta de administrador.
+3. Ejecuta la colección completa con el Runner.
+
+También se puede ejecutar desde la terminal con Newman:
+
+```powershell
+npx newman run postman/collections/Fast-Food-API.postman_collection.json -e postman/environments/Fast-Food-Local.postman_environment.json --env-var "adminEmail=<correo>" --env-var "adminPassword=<clave>"
+```
+
+La colección escribe datos de prueba (un cliente, un empleado, pedidos y un
+producto que luego elimina). Para no mezclarlos con los datos reales, conviene
+ejecutarla completa contra una base local. Contra Render, la carpeta
+"2. Catálogo público" solo lee datos. Los resultados de cada ejecución están en
+[`evidencias/`](evidencias/README.md).
 
 Los problemas encontrados en la revisión del proyecto y el estado de cada
 corrección se registran en [revisiones del proyecto.md](revisiones%20del%20proyecto.md).

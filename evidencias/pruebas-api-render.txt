@@ -1,0 +1,78 @@
+Colección de Postman contra la aplicación desplegada en Render (solo lectura)
+Carpeta: 2. Catálogo público · Entorno: Fast Food - Render (https://fast-food-pamk.onrender.com)
+Comando: npx newman run postman/collections/Fast-Food-API.postman_collection.json -e postman/environments/Fast-Food-Render.postman_environment.json --folder "2. Catálogo público"
+Fecha: 2026-11-27 22:20 (hora de Lima)
+
+newman
+
+Fast Food API
+
+□ 2. Catálogo público
+└ Listar productos
+  GET https://fast-food-pamk.onrender.com/api/productos [200 OK, 3.67kB, 355ms]
+  √  Responde 200
+  √  Devuelve el menú
+  √  Hay un producto con al menos 5 unidades para las pruebas
+
+└ Ver un producto
+  GET https://fast-food-pamk.onrender.com/api/productos/18 [200 OK, 745B, 1180ms]
+  √  Responde 200
+  √  Es el producto pedido
+
+└ Producto inexistente
+  GET https://fast-food-pamk.onrender.com/api/productos/999999 [404 Not Found, 747B, 539ms]
+  √  Responde 404
+
+└ Foto de un producto
+  GET https://fast-food-pamk.onrender.com/api/productos/18/imagen [200 OK, 978.69kB, 2.7s]
+  √  Devuelve la foto o 404 si aún no tiene
+
+└ Categorías activas
+  GET https://fast-food-pamk.onrender.com/api/categorias/activas [200 OK, 976B, 358ms]
+  √  Responde 200
+  √  Todas están activas
+
+└ JPQL: buscar por nombre
+  GET https://fast-food-pamk.onrender.com/api/productos/buscar?nombre=burger [200 OK, 1.29kB, 517ms]
+  √  Responde 200
+  √  Cada resultado contiene el texto buscado
+
+└ JPQL: la búsqueda trata % como texto
+  GET https://fast-food-pamk.onrender.com/api/productos/buscar?nombre=%25 [200 OK, 580B, 337ms]
+  √  Responde 200
+  √  Un % no devuelve todo el menú
+
+└ JPQL: productos con stock
+  GET https://fast-food-pamk.onrender.com/api/productos/disponibles [200 OK, 3.67kB, 642ms]
+  √  Responde 200
+  √  Todos tienen stock
+
+└ JPQL: rango de precios
+  GET https://fast-food-pamk.onrender.com/api/productos/rango-precios?minimo=10&maximo=25 [200 OK, 1.81kB, 414ms]
+  √  Responde 200
+  √  Todos están dentro del rango
+
+└ JPQL: ordenados por precio
+  GET https://fast-food-pamk.onrender.com/api/productos/ordenados-precio [200 OK, 3.67kB, 457ms]
+  √  Responde 200
+  √  De mayor a menor precio
+
+┌─────────────────────────┬────────────────────┬────────────────────┐
+│                         │           executed │             failed │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              iterations │                  1 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│                requests │                 10 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│            test-scripts │                 10 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│      prerequest-scripts │                 10 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              assertions │                 19 │                  0 │
+├─────────────────────────┴────────────────────┴────────────────────┤
+│ total run duration: 8.3s                                          │
+├───────────────────────────────────────────────────────────────────┤
+│ total data received: 990.11kB (approx)                            │
+├───────────────────────────────────────────────────────────────────┤
+│ average response time: 755ms [min: 337ms, max: 2.7s, s.d.: 705ms] │
+└───────────────────────────────────────────────────────────────────┘
