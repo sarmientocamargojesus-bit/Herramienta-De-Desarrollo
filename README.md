@@ -22,7 +22,9 @@ minuto en abrir. El detalle del despliegue está en [DESPLIEGUE.md](DESPLIEGUE.m
 | Código del frontend Angular | `front-end/` |
 | Scripts de la base de datos | [`database/`](#base-de-datos): esquema completo, datos iniciales y seguridad de Supabase |
 | Colección final de pruebas de API | [`postman/`](#colección-de-postman): colección con 67 peticiones y pruebas automáticas, y entornos local y Render |
-| Instalación, configuración y ejecución | [Ejecutar la aplicación](#ejecutar-la-aplicación) |
+| Descripción, tecnologías y requisitos | [Descripción del sistema](#descripción-del-sistema), [Tecnologías y versiones](#tecnologías-y-versiones) y [Requisitos previos](#requisitos-previos) |
+| Instalación, configuración y ejecución | [Puesta en marcha rápida](#puesta-en-marcha-rápida) y [Ejecutar la aplicación](#ejecutar-la-aplicación) |
+| Flujo de prueba | [Flujo de prueba para la evaluación](#flujo-de-prueba-para-la-evaluación) |
 | Credenciales de prueba | [Credenciales de prueba](#credenciales-de-prueba) |
 | URL desplegada | <https://fast-food-pamk.onrender.com> |
 | Evidencias de funcionamiento y pruebas | [`evidencias/`](evidencias/README.md): resultados de las pruebas y capturas |
@@ -47,6 +49,146 @@ ni de Yape, y la API solo acepta la referencia ficticia `DEMO-APROBADO`.
 
 Las dos cuentas de demostración se crean con `database/02-datos-iniciales.sql`,
 que guarda solo el hash BCrypt de sus contraseñas.
+
+## Descripción del sistema
+
+Fast Food es una página web para un local de comida rápida. Cada rol la usa así:
+
+- **Cliente:** consulta el menú por categorías, arma su pedido (también sin
+  cuenta), lo confirma con recojo o delivery y un pago **simulado** (Yape o
+  tarjeta de prueba) y sigue su estado en "Mis pedidos".
+- **Empleado:** atiende los pedidos, que avanzan de confirmado a en
+  preparación, listo y entregado. También controla el inventario y consulta los
+  reportes de ventas.
+- **Administrador:** hace lo mismo que el empleado y además gestiona productos
+  (con foto), categorías, pagos y usuarios con sus roles.
+
+El sistema verifica el stock al confirmar cada pedido. Los pagos son
+simulados: no se realizan cobros reales.
+
+## Tecnologías y versiones
+
+| Parte | Tecnología | Versión |
+|---|---|---|
+| Backend | Java | 21 |
+| Backend | Spring Boot (Web MVC, Data JPA, Security) | 4.1.1 |
+| Backend | Spring Framework / Spring Security | 7.0 / 7.1 |
+| Backend | Hibernate ORM | 7.4 |
+| Backend | JWT firmado con HMAC-SHA256 y contraseñas con BCrypt | — |
+| Backend | Maven (incluido como `mvnw`) | 3.9 |
+| Frontend | Angular (componentes standalone, signals, formularios reactivos) | 22.2 |
+| Frontend | TypeScript | 6.0 |
+| Frontend | RxJS | 7.8 |
+| Frontend | SASS (SCSS) | incluido en Angular |
+| Frontend | Chart.js (gráficos de Reportes) | 4.6 |
+| Base de datos | PostgreSQL en Supabase (controlador JDBC 42.7) | 15 o superior |
+| Pruebas | JUnit 5, Mockito, MockMvc y H2 (backend); Vitest (frontend); Postman/Newman (API) | — |
+| Despliegue | Docker y Render (servicio web); Supabase (base de datos) | — |
+
+## Requisitos previos
+
+Para ejecutar el proyecto en una computadora:
+
+- **Java 21** (JDK). Maven no hace falta instalarlo: el proyecto trae `mvnw.cmd`.
+- **Node.js 24** con npm, para el frontend Angular.
+- **Una base PostgreSQL:** un proyecto de Supabase (conexión *Session pooler*,
+  puerto 5432) o un PostgreSQL local, por ejemplo con Docker (ver
+  [Base de datos](#base-de-datos)).
+- **Git**, para clonar el repositorio.
+- **Opcional:** Postman, o Node.js para correr la colección con Newman, y
+  Docker para construir la imagen del despliegue.
+
+Para solo **usar** la página web basta un navegador: está publicada en
+<https://fast-food-pamk.onrender.com>.
+
+## Puesta en marcha rápida
+
+Resumen de los pasos. El detalle de cada uno está en
+[Base de datos](#base-de-datos) y [Ejecutar la aplicación](#ejecutar-la-aplicación).
+
+**1. Base de datos y variables de entorno**
+
+1. Crea la base con los scripts de `database/`. En Supabase, la base existente
+   ya tiene las tablas, así que este paso no hace falta.
+2. Copia la plantilla de variables y completa sus valores en `.env`:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+| Variable | Para qué sirve |
+|---|---|
+| `SUPABASE_DB_URL` | URL JDBC de PostgreSQL, por ejemplo `jdbc:postgresql://<host>:5432/postgres` |
+| `SUPABASE_DB_USERNAME` / `SUPABASE_DB_PASSWORD` | Usuario y contraseña de la base |
+| `JWT_SECRET` | Clave para firmar los tokens, de 32 caracteres o más |
+| `APP_ADMIN_EMAIL` / `APP_ADMIN_PASSWORD` | Administrador que se crea al arrancar el backend |
+| `JWT_ISSUER`, `JWT_EXPIRATION_MINUTES` | Opcionales: emisor y duración del token (60 minutos por defecto) |
+
+**2. Backend** (desde la carpeta del proyecto). La API queda en
+`http://localhost:8080`:
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+**3. Frontend** (en otra terminal). La página web queda en
+`http://localhost:4200` y envía las peticiones `/api` al backend:
+
+```powershell
+cd front-end
+```
+
+```powershell
+npm install
+```
+
+```powershell
+npm start
+```
+
+## Flujo de prueba para la evaluación
+
+En <https://fast-food-pamk.onrender.com> o en la instalación local:
+
+1. **Visitante:** abre el inicio, filtra el menú por categoría, entra al
+   detalle de un producto y agrega dos productos a "Mi pedido" sin iniciar sesión.
+2. **Cliente:** inicia sesión con `cliente.demo@fastfood.pe` / `prueba123`. El
+   carrito se conserva.
+3. En **Confirmar pedido**, elige recojo o delivery y Yape o tarjeta (simulado)
+   y confirma. El pedido aparece en **Mis pedidos** como *Confirmado* y el stock
+   de esos productos baja.
+4. **Empleado:** cierra sesión y entra con `empleado.demo@fastfood.pe` /
+   `prueba123`.
+   - En **Gestión → Pedidos**, avanza el pedido a *En preparación*, *Listo* y
+     *Entregado*.
+   - En **Reportes**, revisa las ventas por día, semana, mes o total, o busca un
+     día o un mes.
+   - El empleado no ve la sección Administración.
+5. **Administrador** (cuenta entregada al docente): gestiona productos y
+   categorías, configura el stock mínimo en Inventario, anula un pago en Pagos
+   (el pedido queda *Cancelado* y el stock vuelve) y cambia roles en Usuarios.
+6. **Seguridad:** sin sesión, las páginas de Gestión llevan al inicio de sesión,
+   y un cliente que intenta entrar al panel ve "Acceso denegado".
+
+Principales endpoints del flujo (la lista completa está en [Endpoints](#endpoints)):
+
+| Paso | Método y ruta | Acceso |
+|---|---|---|
+| Iniciar sesión | `POST /api/auth/login` | Público |
+| Registrarse | `POST /api/usuarios` | Público |
+| Ver el menú | `GET /api/productos` · `GET /api/categorias/activas` | Público |
+| Armar el carrito | `PUT /api/carrito/productos/{productoId}` · `GET /api/carrito` | Cliente |
+| Confirmar pedido y pago simulado | `POST /api/checkout` | Cliente |
+| Ver mis pedidos | `GET /api/pedidos/mios` | Cliente |
+| Atender pedidos | `GET /api/pedidos` · `PUT /api/pedidos/{id}/estado` | Empleado y administrador |
+| Inventario | `GET /api/inventarios` · `GET /api/inventarios/bajo-minimo` | Empleado y administrador |
+| Reportes | `GET /api/reportes/ventas?periodo=DIA` | Empleado y administrador |
+| Gestionar productos | `POST/PUT/DELETE /api/productos` | Administrador |
+| Anular un pago | `DELETE /api/pagos/{id}` | Administrador |
+
+Para probar la API sin la página web, usa la colección de Postman de
+`postman/`, descrita en [Colección de Postman](#colección-de-postman). Su login
+guarda el token solo y cada petición verifica la respuesta.
 
 ## Semana 2
 
