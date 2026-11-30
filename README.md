@@ -165,7 +165,7 @@ En <https://fast-food-pamk.onrender.com> o en la instalación local:
      día o un mes.
    - El empleado no ve la sección Administración.
 5. **Administrador** (cuenta entregada al docente): gestiona productos y
-   categorías, configura el stock mínimo en Inventario, anula un pago en Pagos
+   categorías, agrega o quita stock en Inventario, anula un pago en Pagos
    (el pedido queda *Cancelado* y el stock vuelve) y cambia roles en Usuarios.
 6. **Seguridad:** sin sesión, las páginas de Gestión llevan al inicio de sesión,
    y un cliente que intenta entrar al panel ve "Acceso denegado".
@@ -276,7 +276,7 @@ guarda el token solo y cada petición verifica la respuesta.
 - URL base centralizada en `API_URL` (`services/api.config.ts`), usada por los servicios, el interceptor y las
   imágenes.
 - Operaciones CRUD: `GET` (menú, pedidos, inventario, pagos, usuarios), `POST` (login, registro, checkout,
-  productos, categorías), `PUT` (productos, categorías, rol, stock mínimo, carrito) y `DELETE` (productos,
+  productos, categorías), `PUT` (productos, categorías, rol, ajuste de stock, carrito) y `DELETE` (productos,
   categorías, carrito y fotos) con confirmación antes de eliminar.
 - RxJS: el buscador del menú usa `debounceTime` y `switchMap` para cancelar la búsqueda anterior y consulta
   `GET /api/productos/buscar`.

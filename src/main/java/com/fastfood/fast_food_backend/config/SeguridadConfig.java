@@ -61,7 +61,7 @@ public class SeguridadConfig {
                                 .hasRole("CLIENTE")
                         .requestMatchers("/api/usuarios/**").hasRole("ADMINISTRADOR")
                         .requestMatchers("/api/productos/**", "/api/categorias/**").hasRole("ADMINISTRADOR")
-                        // El empleado consulta el inventario y ajusta el mínimo; crear o borrar configuraciones es del administrador.
+                        // El empleado consulta el inventario y agrega o quita stock; crear o borrar configuraciones es del administrador.
                         .requestMatchers(HttpMethod.POST, "/api/inventarios", "/api/inventarios/**").hasRole("ADMINISTRADOR")
                         .requestMatchers(HttpMethod.DELETE, "/api/inventarios/**").hasRole("ADMINISTRADOR")
                         .requestMatchers("/api/inventarios", "/api/inventarios/**").hasAnyRole("EMPLEADO", "ADMINISTRADOR")

@@ -24,6 +24,10 @@ RUN ./mvnw -B -q package -Dmaven.test.skip=true
 FROM eclipse-temurin:21-jre
 WORKDIR /app
 COPY --from=backend /app/target/*.jar app.jar
+# La aplicación corre con un usuario sin privilegios, no como root: si alguien lograra
+# ejecutar código dentro del contenedor, no podría modificar el sistema.
+RUN groupadd --system app && useradd --system --gid app --no-create-home app
+USER app
 EXPOSE 8080
 # Usa como máximo el 75 % de la memoria del servicio (el plan gratuito de Render tiene 512 MB).
 # Hora de Lima: los servidores de Render usan UTC y las fechas de los pedidos saldrían 5 horas adelantadas.

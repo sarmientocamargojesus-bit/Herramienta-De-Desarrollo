@@ -11,7 +11,7 @@ describe('ImagenProducto', () => {
     expect(imagen.getAttribute('src')).toContain('/api/productos/7/imagen');
     imagen.dispatchEvent(new Event('error'));
     fixture.detectChanges();
-    expect(imagen.getAttribute('src')).toContain('/assets/demo/hero-fast-food.png');
+    expect(imagen.getAttribute('src')).toContain('/assets/demo/hero-fast-food.webp');
   });
 
   it('no pide la foto al backend cuando el producto indica que no tiene', async () => {
@@ -20,7 +20,7 @@ describe('ImagenProducto', () => {
     fixture.componentRef.setInput('producto', { id: 7, nombre: 'Limonada', descripcion: '', precio: 5, stock: 5, categoria: 'BEBIDAS', tieneImagen: false });
     fixture.detectChanges();
     const imagen = (fixture.nativeElement as HTMLElement).querySelector('img')!;
-    expect(imagen.getAttribute('src')).toBe('/assets/demo/limonada.png');
+    expect(imagen.getAttribute('src')).toBe('/assets/demo/limonada.webp');
   });
 
   it('pide la foto al backend después de cambiarla aunque el producto no tuviera', async () => {

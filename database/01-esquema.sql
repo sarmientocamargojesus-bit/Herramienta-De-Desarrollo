@@ -135,6 +135,8 @@ CREATE INDEX IF NOT EXISTS idx_pedidos_usuario ON pedidos (usuario_id);
 CREATE INDEX IF NOT EXISTS idx_pedidos_estado ON pedidos (estado);
 CREATE INDEX IF NOT EXISTS idx_pedidos_fecha ON pedidos (fecha);
 CREATE INDEX IF NOT EXISTS idx_detalles_pedido_pedido ON detalles_pedido (pedido_id);
+-- Saber si un producto tiene ventas (antes de borrarlo) y el ranking de productos en los reportes.
+CREATE INDEX IF NOT EXISTS idx_detalles_pedido_producto ON detalles_pedido (producto_id);
 CREATE INDEX IF NOT EXISTS idx_carrito_items_usuario ON carrito_items (usuario_id);
 
 COMMIT;

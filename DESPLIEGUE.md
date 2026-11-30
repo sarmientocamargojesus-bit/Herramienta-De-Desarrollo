@@ -66,6 +66,10 @@ El trabajo en local no cambia: se sigue usando `ng serve` para el frontend y
    | Region | La más cercana a Supabase |
    | Root Directory | Vacío (el `Dockerfile` está en la raíz) |
    | Instance Type | **Free** |
+   | Health Check Path (en *Advanced*) | `/api/categorias/activas` |
+
+   Con el *Health Check Path*, Render publica una versión nueva solo cuando la
+   API ya responde; si el arranque falla, sigue sirviendo la versión anterior.
 
 5. En **Environment Variables**, agregar estas variables con los valores
    reales. Se escriben solo en el panel de Render, nunca en el repositorio:
